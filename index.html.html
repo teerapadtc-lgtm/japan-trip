@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Japan 11-Day Smart Trip Navigator</title>
+
+  <!-- Google Fonts: Prompt & Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Prompt"', '"Kanit"', 'sans-serif'],
+            display: ['"Kanit"', '"Prompt"', 'sans-serif'],
+          },
+          colors: {
+            washi: '#F8FAFC',
+            navyJp: '#162447',
+            indigoJp: '#1F3A5F',
+            sakuraRed: '#E11D48',
+            sakuraSoft: '#FFF1F2',
+            snowBlue: '#0EA5E9',
+            snowSoft: '#F0F9FF',
+            matcha: '#15803D',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Leaflet CSS & JS for Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Prompt', 'Kanit', sans-serif;
+      background-color: #E2E8F0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide scrollbar for horizontal day selector */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Leaflet Pin */
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #FFFFFF;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .custom-pin:hover { transform: scale(1.12); }
+
+    /* Pulsing GPS dot */
+    .gps-pulse {
+      width: 16px;
+      height: 16px;
+      background: #0EA5E9;
+      border: 3px solid #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.65);
+      animation: pulse-sky 1.8s infinite;
+    }
+    @keyframes pulse-sky {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+
+    /* Smooth tab & modal transitions */
+    .tab-panel { animation: fadeSlideIn 0.22s ease-out; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-sheet { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      font-family: 'Prompt', sans-serif;
+    }
+    .leaflet-popup-content { margin: 12px 14px; }
+  </style>
+</head>
+<body class="antialiased text-slate-800">
+
+  <!-- ================= MOBILE APP SHELL ================= -->
+  <div class="max-w-md mx-auto min-h-screen bg-washi shadow-2xl relative flex flex-col pb-24 overflow-x-hidden">
+
+    <!-- ================= STICKY HEADER & PROGRESS ================= -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pt-3.5 pb-3 rounded-b-2xl shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-gradient-to-br from-sakuraRed to-rose-600 text-white text-xs font-bold shadow-sm shrink-0">日</span>
+            <h1 class="text-base font-display font-bold text-navyJp tracking-tight truncate">Japan 11-Day Navigator</h1>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5 truncate">Smart Trip Guide • แก้ไขแผนได้เอง & แชร์ใน LINE</p>
+        </div>
+
+        <!-- 4 Team Members Avatars -->
+        <div class="flex -space-x-1.5 shrink-0" title="ต้อง, ทราย, ซานต้าร์, ตังค์">
+          <span class="w-7 h-7 rounded-full bg-navyJp text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white shadow-sm">ต้อง</span>
+          <span class="w-7 h-7 rounded-full bg-sakuraRed text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white shadow-sm">ทราย</span>
+          <span class="w-7 h-7 rounded-full bg-snowBlue text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white shadow-sm">ซาน</span>
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white shadow-sm">ตังค์</span>
+        </div>
+      </div>
+
+      <!-- Overall Trip Progress Bar -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600 flex items-center gap-1">
+            <i data-lucide="flag" class="w-3.5 h-3.5 text-sakuraRed"></i>
+            ความคืบหน้าเช็กอินทั้งทริป
+          </span>
+          <span id="header-progress-text" class="text-navyJp font-bold">0 / 0 จุด (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-gradient-to-r from-navyJp via-snowBlue to-sakuraRed rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1 px-4 pt-3 space-y-4">
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: ITINERARY (แผนเที่ยว Day 1 - 11)                   -->
+      <!-- ======================================================== -->
+      <section id="tab-itinerary" class="tab-panel space-y-4">
+
+        <!-- Horizontal Day Selector -->
+        <div class="-mx-4 px-4">
+          <div id="day-selector" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+        </div>
+
+        <!-- Day Header Card with Edit Button -->
+        <div class="bg-gradient-to-br from-navyJp via-indigoJp to-slate-800 text-white rounded-2xl p-4 shadow-md relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-snowBlue/15 blur-lg"></div>
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span id="day-badge" class="inline-block text-[11px] font-semibold bg-sakuraRed text-white px-2.5 py-0.5 rounded-full">Day 1</span>
+                <span id="day-date-badge" class="inline-block text-[11px] font-medium bg-white/15 text-sky-100 px-2.5 py-0.5 rounded-full">วันที่ 1</span>
+              </div>
+              <h2 id="day-title" class="text-lg font-display font-bold leading-snug">...</h2>
+              <p id="day-city-label" class="text-xs text-sky-200 mt-1 flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>...</span>
+              </p>
+            </div>
+            <button onclick="openEditDayModal()" class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold bg-white/15 hover:bg-white/25 active:scale-95 transition px-2.5 py-1.5 rounded-xl border border-white/20">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              แก้ไขวัน
+            </button>
+          </div>
+          <!-- Active Activity Tags Summary for the Day -->
+          <div id="day-activity-tags" class="flex flex-wrap gap-1.5 mt-3 relative z-10"></div>
+        </div>
+
+        <!-- Weather & Smart Outfit/Gear Card -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-snowSoft text-snowBlue flex items-center justify-center shrink-0">
+                <i data-lucide="cloud-sun" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-sm font-bold text-navyJp">อากาศ & คำแนะนำเตรียมตัว</h3>
+                <p id="weather-city" class="text-[11px] text-slate-500 truncate">กำลังโหลดพยากรณ์อากาศ...</p>
+              </div>
+            </div>
+            <span id="weather-source-badge" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Live API</span>
+          </div>
+
+          <!-- Weather Metrics -->
+          <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div class="text-center border-r border-slate-200/80">
+              <div class="text-[10px] text-slate-500">อุณหภูมิ</div>
+              <div id="weather-temp" class="text-lg font-bold text-navyJp mt-0.5">--°C</div>
+              <div id="weather-minmax" class="text-[10px] text-slate-500">ต่ำ --° / สูง --°</div>
+            </div>
+            <div class="text-center border-r border-slate-200/80">
+              <div class="text-[10px] text-slate-500">โอกาสฝน/หิมะ</div>
+              <div id="weather-rain" class="text-base font-bold text-snowBlue mt-1">--%</div>
+              <div id="weather-desc" class="text-[10px] text-slate-500 truncate px-1">--</div>
+            </div>
+            <div class="text-center">
+              <div class="text-[10px] text-slate-500">ความเร็วลม</div>
+              <div id="weather-wind" class="text-base font-bold text-slate-700 mt-1">-- กม./ชม.</div>
+              <div class="text-[10px] text-slate-500">ลมเฉลี่ย</div>
+            </div>
+          </div>
+
+          <!-- Smart Outfit & Activity-Aware Advice -->
+          <div id="outfit-box" class="bg-snowSoft/90 border border-sky-200/80 rounded-xl p-3 space-y-1.5">
+            <div class="flex items-start gap-2">
+              <i data-lucide="shirt" class="w-4 h-4 text-snowBlue shrink-0 mt-0.5"></i>
+              <div>
+                <div class="text-xs font-bold text-navyJp">คำแนะนำการแต่งตัว & อุปกรณ์วันนี้</div>
+                <p id="outfit-advice" class="text-xs text-slate-700 mt-0.5 leading-relaxed">กำลังประมวลผล...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carry Chips -->
+          <div id="carry-checklist" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Interactive Leaflet Map Card -->
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="map-pinned" class="w-4 h-4 text-sakuraRed"></i>
+              <h3 class="text-sm font-bold text-navyJp">แผนที่เส้นทางวันนี้</h3>
+            </div>
+            <button onclick="locateUser()" class="inline-flex items-center gap-1 text-xs font-semibold bg-snowSoft text-sky-700 hover:bg-sky-100 active:scale-95 transition px-2.5 py-1.5 rounded-xl border border-sky-200">
+              <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i>
+              ตำแหน่ง GPS ฉัน
+            </button>
+          </div>
+
+          <div id="trip-map" class="w-full h-56 rounded-xl overflow-hidden border border-slate-200 z-10"></div>
+
+          <!-- 5 Nearby Google Maps Shortcuts -->
+          <div class="grid grid-cols-5 gap-1 pt-0.5">
+            <button onclick="searchNearby('gas station')" class="flex flex-col items-center justify-center gap-1 bg-slate-50 hover:bg-rose-50 hover:text-sakuraRed active:scale-95 transition py-2 px-1 rounded-xl border border-slate-200/80">
+              <i data-lucide="fuel" class="w-4 h-4 text-sakuraRed"></i>
+              <span class="text-[9.5px] font-semibold">ปั๊มน้ำมัน</span>
+            </button>
+            <button onclick="searchNearby('convenience store konbini')" class="flex flex-col items-center justify-center gap-1 bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 active:scale-95 transition py-2 px-1 rounded-xl border border-slate-200/80">
+              <i data-lucide="store" class="w-4 h-4 text-emerald-600"></i>
+              <span class="text-[9.5px] font-semibold">Konbini</span>
+            </button>
+            <button onclick="searchNearby('train station')" class="flex flex-col items-center justify-center gap-1 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 active:scale-95 transition py-2 px-1 rounded-xl border border-slate-200/80">
+              <i data-lucide="train-front" class="w-4 h-4 text-indigo-600"></i>
+              <span class="text-[9.5px] font-semibold">สถานีรถไฟ</span>
+            </button>
+            <button onclick="searchNearby('car parking')" class="flex flex-col items-center justify-center gap-1 bg-slate-50 hover:bg-sky-50 hover:text-sky-700 active:scale-95 transition py-2 px-1 rounded-xl border border-slate-200/80">
+              <i data-lucide="square-parking" class="w-4 h-4 text-snowBlue"></i>
+              <span class="text-[9.5px] font-semibold">ที่จอดรถ</span>
+            </button>
+            <button onclick="searchNearby('highway service area parking area')" class="flex flex-col items-center justify-center gap-1 bg-slate-50 hover:bg-amber-50 hover:text-amber-700 active:scale-95 transition py-2 px-1 rounded-xl border border-slate-200/80">
+              <i data-lucide="coffee" class="w-4 h-4 text-amber-600"></i>
+              <span class="text-[9.5px] font-semibold">SA/PA</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeline Header + Add Activity Button -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h3 class="text-sm font-bold text-navyJp flex items-center gap-1.5">
+                <i data-lucide="list-checks" class="w-4 h-4 text-sakuraRed"></i>
+                ตารางกิจกรรมวันนี้
+              </h3>
+              <span id="day-checkin-summary" class="text-[11px] text-slate-500">เช็กอิน 0/0 จุด</span>
+            </div>
+            <button onclick="openStopModal(null)" class="inline-flex items-center gap-1.5 bg-sakuraRed hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              เพิ่มกิจกรรม
+            </button>
+          </div>
+
+          <div id="timeline-container" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: HOTELS HUB (ที่พัก)                                -->
+      <!-- ======================================================== -->
+      <section id="tab-hotels" class="tab-panel hidden space-y-4">
+        <div class="bg-gradient-to-r from-navyJp to-indigoJp text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-display font-bold flex items-center gap-2">
+              <i data-lucide="bed-double" class="w-5 h-5 text-sky-300"></i>
+              ศูนย์รวมที่พักตลอดทริป
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">เพิ่ม/แก้ไขที่พัก เก็บ Booking Ref และนำทางทันที</p>
+          </div>
+          <button onclick="openHotelModal(null)" class="shrink-0 inline-flex items-center gap-1 bg-sakuraRed hover:bg-rose-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm active:scale-95 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            เพิ่มที่พัก
+          </button>
+        </div>
+
+        <div id="hotels-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: TRANSIT, SNOW & SOS (เดินทาง & หิมะ)               -->
+      <!-- ======================================================== -->
+      <section id="tab-drive" class="tab-panel hidden space-y-4">
+
+        <!-- Fuel Warning Banner -->
+        <div class="bg-gradient-to-br from-rose-600 to-sakuraRed text-white rounded-2xl p-4 shadow-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">คู่มือขับรถเช่าญี่ปุ่น</span>
+              <h2 class="text-base font-display font-bold mt-1">เติมน้ำมัน Regular (หัวจ่ายสีแดงเท่านั้น!)</h2>
+              <p class="text-xs text-rose-100 mt-1 leading-relaxed">
+                คำญี่ปุ่น: <strong>レギュラー (Regular)</strong> สีแดง • ห้ามเติมสีเหลือง (High-Octane) หรือสีเขียว (Diesel) ก่อนคืนรถเติมเต็มถัง (Full Tank / มันตัน) และเก็บใบเสร็จให้พนักงานดู
+              </p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="fuel" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Snow Driving & ETC Card -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-navyJp flex items-center gap-2">
+            <i data-lucide="snowflake" class="w-4 h-4 text-snowBlue"></i>
+            ขับรถลุยหิมะ & ช่องทางด่วน ETC
+          </h3>
+          <div class="bg-snowSoft border border-sky-200/80 rounded-xl p-3 text-xs space-y-1.5 text-slate-700">
+            <div class="font-bold text-navyJp">❄️ ข้อควรระวังวันขับรถไปโซนหิมะ:</div>
+            <ul class="list-disc list-inside space-y-1 text-[11px] leading-relaxed">
+              <li>เช็กกับบริษัทรถเช่าว่าติดตั้ง <strong>ยางหิมะ (Studless Tire / スタッドレスタイヤ)</strong> และควรขอรถ 4WD</li>
+              <li>หลีกเลี่ยงการเบรกกะทันหันหรือหักพวงมาลัยแรงบนพื้นหิมะ/น้ำแข็ง (Black Ice) เว้นระยะคันหน้า 2 เท่า</li>
+              <li>จอดค้างคืนโซนหิมะ <strong>ให้ยกก้านที่ปัดน้ำฝนขึ้น</strong> เพื่อไม่ให้ยางปัดน้ำฝนแข็งติดกระจก</li>
+            </ul>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs space-y-1 text-indigo-900">
+            <div class="font-bold">🛣️ วิธีเข้าช่องทางด่วน ETC:</div>
+            <p class="text-[11px] leading-relaxed text-indigo-800">เข้าช่องป้ายสีม่วง <strong>"ETC"</strong> หรือ <strong>"ETC/一般"</strong> ชะลอความเร็วต่ำกว่า 20 กม./ชม. รอไม้กั้นเปิด และเช็กการ์ด ETC ในเครื่องอ่านทุกเช้า</p>
+          </div>
+        </div>
+
+        <!-- Train & Bus Guide Card -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-navyJp flex items-center gap-2">
+            <i data-lucide="train-front" class="w-4 h-4 text-indigo-600"></i>
+            คู่มือรถไฟฟ้า (JR/Subway) & รถประจำทาง
+          </h3>
+          <div class="grid grid-cols-1 gap-2.5 text-xs">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+              <div class="font-bold text-navyJp flex items-center gap-1.5">
+                <span>🚆</span> บัตร IC Card (Suica / PASMO / ICOCA)
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                แตะผ่านประตูรถไฟ ซื้อของ Konbini และจ่ายค่ารถบัสได้หมด (iPhone เพิ่ม Suica/ICOCA ใน Apple Wallet เติมเงินผ่านบัตรได้เลย) • ชินคันเซ็นให้เช็กเลขชานชาลา (Track) และตู้จอง (Reserved Car) ก่อนขึ้น
+              </p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+              <div class="font-bold text-navyJp flex items-center gap-1.5">
+                <span>🚌</span> วิธีขึ้นรถประจำทางญี่ปุ่น (Bus)
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                รถบัสต่างจังหวัดส่วนใหญ่ <strong>ขึ้นประตูหลัง (แตะบัตร IC หรือหยิบตั๋วเลขกระดาษ)</strong> → กดกริ่งเมื่อเห็นชื่อป้ายบนจอ → <strong>ลงประตูหน้าและแตะบัตร IC/หยอดเงินตามตารางราคา</strong> (ในโตเกียวบางสายขึ้นหน้าจ่ายเลย)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customizable Checklist (Snow + Hotel Checkout) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-navyJp flex items-center gap-1.5">
+                <i data-lucide="clipboard-check" class="w-4 h-4 text-matcha"></i>
+                เช็กลิสต์เตรียมของ & เช็กเอาต์
+              </h3>
+              <p class="text-[11px] text-slate-500">เพิ่ม-ลบรายการเองได้ รวมของลุยหิมะและกันลืม</p>
+            </div>
+            <button onclick="uncheckAllChecklist()" class="text-[11px] font-semibold text-sakuraRed bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-xl transition active:scale-95">
+              ล้างติ๊กถูก
+            </button>
+          </div>
+
+          <!-- Add new checklist item inline -->
+          <form onsubmit="addChecklistItem(event)" class="flex gap-2">
+            <input id="new-checklist-input" type="text" placeholder="เพิ่มรายการใหม่ เช่น ถุงมือกันน้ำ, ยาแก้เมารถ..."
+              class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp focus:bg-white transition" />
+            <button type="submit" class="bg-navyJp hover:bg-indigoJp text-white text-xs font-semibold px-3.5 py-2 rounded-xl active:scale-95 transition shrink-0">
+              + เพิ่ม
+            </button>
+          </form>
+
+          <div id="checkout-checklist" class="space-y-2"></div>
+        </div>
+
+        <!-- Emergency SOS Numbers -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-navyJp flex items-center gap-1.5">
+            <i data-lucide="phone-call" class="w-4 h-4 text-sakuraRed"></i>
+            เบอร์โทรฉุกเฉินในญี่ปุ่น (กดโทรได้ทันที)
+          </h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="tel:110" class="flex items-center gap-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 p-3 rounded-xl transition active:scale-95">
+              <div class="w-9 h-9 rounded-full bg-sakuraRed text-white flex items-center justify-center font-bold text-xs shrink-0">110</div>
+              <div>
+                <div class="text-xs font-bold text-rose-900">ตำรวจ</div>
+                <div class="text-[10px] text-rose-700">อุบัติเหตุ/ของหาย</div>
+              </div>
+            </a>
+            <a href="tel:119" class="flex items-center gap-2.5 bg-orange-50 hover:bg-orange-100 border border-orange-200 p-3 rounded-xl transition active:scale-95">
+              <div class="w-9 h-9 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold text-xs shrink-0">119</div>
+              <div>
+                <div class="text-xs font-bold text-orange-900">รถพยาบาล</div>
+                <div class="text-[10px] text-orange-700">เจ็บป่วย/ไฟไหม้</div>
+              </div>
+            </a>
+            <a href="tel:05038162787" class="col-span-2 flex items-center justify-between bg-slate-50 hover:bg-slate-100 border border-slate-200 p-3 rounded-xl transition active:scale-95">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-navyJp text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="headphones" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-navyJp">JNTO สายด่วนนักท่องเที่ยว (24 ชม.)</div>
+                  <div class="text-[11px] text-slate-500">050-3816-2787 (ภาษาอังกฤษ/ช่วยแปล)</div>
+                </div>
+              </div>
+              <i data-lucide="phone-outgoing" class="w-4 h-4 text-slate-400"></i>
+            </a>
+            <a href="tel:+819044357812" class="col-span-2 flex items-center justify-between bg-slate-50 hover:bg-slate-100 border border-slate-200 p-3 rounded-xl transition active:scale-95">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-sky-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-navyJp">สถานทูตไทย ณ กรุงโตเกียว (ฉุกเฉิน)</div>
+                  <div class="text-[11px] text-slate-500">+81-90-4435-7812</div>
+                </div>
+              </div>
+              <i data-lucide="phone-outgoing" class="w-4 h-4 text-slate-400"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 4: TEAM & SYNC (ทีม & แชร์แผน)                        -->
+      <!-- ======================================================== -->
+      <section id="tab-team" class="tab-panel hidden space-y-4">
+
+        <!-- Team Roles Assigner -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-navyJp flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4 text-sakuraRed"></i>
+                หน้าที่ประจำวันทีม 4 คน
+              </h2>
+              <p class="text-[11px] text-slate-500">ต้อง • ทราย • ซานต้าร์ • ตังค์</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="rotateRoles()" class="text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1">
+                <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                วนคิว
+              </button>
+              <button onclick="shuffleRoles()" class="text-[11px] font-semibold bg-sakuraRed hover:bg-rose-700 text-white px-2.5 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1 shadow-sm">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                สุ่มเลย
+              </button>
+            </div>
+          </div>
+
+          <div id="team-roles-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Export / Import JSON Sync Card (For LINE Group) -->
+        <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm space-y-3">
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-snowSoft text-snowBlue flex items-center justify-center shrink-0">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-navyJp">แชร์ & ซิงค์แผนเที่ยวผ่านกลุ่ม LINE</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">เมื่อแก้ไขแผนเสร็จ กดคัดลอกโค้ดส่งให้เพื่อนในกลุ่ม LINE เพื่อวางนำเข้าให้ข้อมูลตรงกันทั้ง 4 เครื่อง</p>
+            </div>
+          </div>
+
+          <button onclick="exportPlanToClipboard()" class="w-full flex items-center justify-center gap-2 bg-navyJp hover:bg-indigoJp text-white text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm active:scale-95 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            คัดลอกโค้ดแผนเที่ยว (JSON) ส่งเข้า LINE
+          </button>
+
+          <div class="pt-1 space-y-2">
+            <label class="block text-[11px] font-semibold text-slate-600">นำเข้าแผนจากเพื่อน (วางโค้ด JSON ที่นี่):</label>
+            <textarea id="import-json-input" rows="3" placeholder='วางโค้ด JSON ที่ได้จากกลุ่ม LINE แล้วกดปุ่ม "นำเข้าแผน"...'
+              class="w-full text-[11px] font-mono bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:border-snowBlue focus:bg-white transition"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="importPlanFromJson()" class="flex items-center justify-center gap-1.5 bg-snowBlue hover:bg-sky-600 text-white text-xs font-semibold py-2.5 px-3 rounded-xl shadow-sm active:scale-95 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                นำเข้าแผน
+              </button>
+              <button onclick="openResetConfirmModal()" class="flex items-center justify-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-sakuraRed border border-rose-200 text-xs font-semibold py-2.5 px-3 rounded-xl active:scale-95 transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                รีเซ็ตค่าเริ่มต้น
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Rated Places -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-navyJp flex items-center gap-1.5">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+            สถานที่ที่ได้ดาวสูงสุดในทริป
+          </h3>
+          <div id="top-places-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Top Rated Hotels -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-navyJp flex items-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4 text-sakuraRed"></i>
+            โรงแรมขวัญใจประจำทริป
+          </h3>
+          <div id="top-hotels-list" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.07)]">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('itinerary')" id="nav-itinerary" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-sakuraRed bg-sakuraSoft font-semibold transition">
+          <i data-lucide="map" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">แผนเที่ยว</span>
+        </button>
+        <button onclick="switchTab('hotels')" id="nav-hotels" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navyJp transition">
+          <i data-lucide="bed-double" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">ที่พัก</span>
+        </button>
+        <button onclick="switchTab('drive')" id="nav-drive" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navyJp transition">
+          <i data-lucide="snowflake" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">เดินทาง&หิมะ</span>
+        </button>
+        <button onclick="switchTab('team')" id="nav-team" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navyJp transition">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">ทีม&แชร์แผน</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-navyJp text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2 max-w-[90vw] truncate">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-msg" class="truncate">บันทึกเรียบร้อย</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: ADD / EDIT ACTIVITY STOP                                   -->
+    <!-- =================================================================== -->
+    <div id="stop-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h3 id="stop-modal-title" class="text-base font-display font-bold text-navyJp">เพิ่มกิจกรรมใหม่</h3>
+          <button onclick="closeModal('stop-modal')" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="stop-form" onsubmit="saveStopForm(event)" class="p-5 space-y-3.5 overflow-y-auto">
+          <input type="hidden" id="stop-edit-id" />
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">เวลา *</label>
+              <input id="stop-time" type="time" required class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อสถานที่ / กิจกรรม *</label>
+              <input id="stop-title" type="text" required placeholder="เช่น ฟาร์มสตรอว์เบอร์รี, ลานสกี..." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+          </div>
+
+          <!-- Category Selector -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">หมวดหมู่กิจกรรม *</label>
+            <select id="stop-category" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white">
+              <option value="car">🚗 ขับรถเช่า (Car Rental / Road Trip)</option>
+              <option value="train">🚆 รถไฟฟ้า / ชินคันเซ็น (Train / Shinkansen)</option>
+              <option value="bus">🚌 รถประจำทาง (Bus)</option>
+              <option value="snow">❄️ ลุยหิมะ / ลานสกี (Snow & Ski)</option>
+              <option value="strawberry">🍓 เก็บสตรอว์เบอร์รี (Strawberry Farm)</option>
+              <option value="onepiece">🏴‍☠️ ตามรอย One Piece</option>
+              <option value="food">🍜 อาหาร / คาเฟ่ (Food & Cafe)</option>
+              <option value="hotel">🏨 โรงแรม / ที่พัก (Hotel)</option>
+              <option value="sightseeing">⛩️ ท่องเที่ยว / ช้อปปิ้ง (Sightseeing)</option>
+              <option value="airport">✈️ สนามบิน / เที่ยวบิน (Airport)</option>
+            </select>
+          </div>
+
+          <!-- Travel Mode Selector -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">วิธีเดินทางไปจุดนี้ (ใช้เปิดนำทาง Google Maps)</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="stop-travel-mode" value="driving" class="peer hidden" checked />
+                <div class="text-center py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium peer-checked:bg-navyJp peer-checked:text-white peer-checked:border-navyJp transition">
+                  🚗 ขับรถ
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="stop-travel-mode" value="transit" class="peer hidden" />
+                <div class="text-center py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium peer-checked:bg-navyJp peer-checked:text-white peer-checked:border-navyJp transition">
+                  🚆 รถไฟ/บัส
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="stop-travel-mode" value="walking" class="peer hidden" />
+                <div class="text-center py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium peer-checked:bg-navyJp peer-checked:text-white peer-checked:border-navyJp transition">
+                  🚶 เดินเท้า
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Google Maps Query & Optional Coordinates -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">คำค้นหาสถานที่ / พิกัดสำหรับ Google Maps</label>
+            <input id="stop-query" type="text" placeholder="เช่น Gala Yuzawa Snow Resort หรือ 36.9508, 138.7995" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            <p class="text-[10px] text-slate-400 mt-1">ใส่ชื่อภาษาอังกฤษ/ญี่ปุ่น หรือพิกัด lat,lng เพื่อให้ปุ่มนำทางพาไปตรงจุดเป๊ะ</p>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mapcode (สำหรับรถเช่า)</label>
+            <div class="flex items-center gap-2">
+              <input id="stop-mapcode" type="text" placeholder="เช่น 161 362 473*33" class="flex-1 min-w-0 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+              <a href="https://japanmapcode.com/" target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold px-3 py-2.5 rounded-xl active:scale-95 transition">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                ค้นหา Mapcode
+                <i data-lucide="external-link" class="w-3 h-3 opacity-75"></i>
+              </a>
+            </div>
+            <p class="text-[10px] text-slate-400 mt-1">กดเพื่อไปจิ้มหาพิกัดบน japanmapcode.com แล้วคัดลอกตัวเลขกลับมาวาง</p>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">เวลาเดินทางโดยประมาณ</label>
+            <input id="stop-duration" type="text" placeholder="เช่น ขับรถ 45 น. / รถไฟ 20 น." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">โน้ตเพิ่มเติม (ค่าเข้า, สายรถเมล์, จุดจอดรถ, สิ่งที่ต้องเตรียม)</label>
+            <textarea id="stop-note" rows="2" placeholder="เช่น บุฟเฟต์สตรอว์เบอร์รี 30 นาที 2,500 เยน / จอดรถฟรี" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp focus:bg-white"></textarea>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal('stop-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sakuraRed text-white text-xs font-semibold hover:bg-rose-700 shadow-sm transition">บันทึกกิจกรรม</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: EDIT DAY HEADER & CITY PRESETS                             -->
+    <!-- =================================================================== -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h3 id="day-modal-title" class="text-base font-display font-bold text-navyJp">แก้ไขข้อมูลประจำวัน</h3>
+          <button onclick="closeModal('day-modal')" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="saveDayForm(event)" class="p-5 space-y-3.5 overflow-y-auto">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อหัวข้อประจำวัน *</label>
+            <input id="day-edit-title" type="text" required class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">วันที่ / ป้ายวันที่</label>
+              <input id="day-edit-date" type="text" placeholder="เช่น 15 ม.ค. 2027" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อเมืองสั้น (บนแท็บ)</label>
+              <input id="day-edit-short" type="text" required placeholder="เช่น โตเกียว, ยูซาวะ" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+          </div>
+
+          <!-- Popular Japanese Cities Quick Presets -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">เลือกเมืองยอดนิยม (อัปเดตพิกัดอากาศ & แผนที่อัตโนมัติ):</label>
+            <div id="city-preset-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อเมืองหลักเต็ม</label>
+            <input id="day-edit-cityname" type="text" required class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Latitude (ละติจูด)</label>
+              <input id="day-edit-lat" type="number" step="any" required class="w-full text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Longitude (ลองจิจูด)</label>
+              <input id="day-edit-lng" type="number" step="any" required class="w-full text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal('day-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navyJp text-white text-xs font-semibold hover:bg-indigoJp shadow-sm transition">บันทึกข้อมูลวัน</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: ADD / EDIT HOTEL                                           -->
+    <!-- =================================================================== -->
+    <div id="hotel-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h3 id="hotel-modal-title" class="text-base font-display font-bold text-navyJp">เพิ่มที่พักใหม่</h3>
+          <button onclick="closeModal('hotel-modal')" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="saveHotelForm(event)" class="p-5 space-y-3 overflow-y-auto">
+          <input type="hidden" id="hotel-edit-id" />
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อโรงแรม / ที่พัก *</label>
+            <input id="hotel-name" type="text" required placeholder="เช่น Hotel Gracery Shinjuku" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">คืนที่พัก *</label>
+              <input id="hotel-night" type="text" required placeholder="เช่น Day 1–2 (2 คืน)" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">เมือง</label>
+              <input id="hotel-city" type="text" placeholder="เช่น โตเกียว" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">เวลา Check-in</label>
+              <input id="hotel-checkin" type="text" placeholder="15:00" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">เวลา Check-out</label>
+              <input id="hotel-checkout" type="text" placeholder="11:00" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ข้อมูลที่จอดรถ</label>
+            <input id="hotel-parking" type="text" placeholder="เช่น จอดฟรีหน้าโรงแรม / เสียเงิน ¥1,500 / ไม่มีรถ" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Booking Ref</label>
+            <input id="hotel-ref" type="text" placeholder="เช่น AGD-884920" class="w-full text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mapcode (สำหรับรถเช่า)</label>
+            <div class="flex items-center gap-2">
+              <input id="hotel-mapcode" type="text" placeholder="เช่น 676 312*14" class="flex-1 min-w-0 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+              <a href="https://japanmapcode.com/" target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold px-3 py-2.5 rounded-xl active:scale-95 transition">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                ค้นหา Mapcode
+                <i data-lucide="external-link" class="w-3 h-3 opacity-75"></i>
+              </a>
+            </div>
+            <p class="text-[10px] text-slate-400 mt-1">กดเพื่อไปจิ้มหาพิกัดลานจอดรถโรงแรม แล้วคัดลอกตัวเลขกลับมาวาง</p>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">คำค้นหา / พิกัด Google Maps</label>
+            <input id="hotel-query" type="text" placeholder="ชื่อโรงแรมภาษาอังกฤษ หรือ พิกัด lat,lng" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal('hotel-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sakuraRed text-white text-xs font-semibold hover:bg-rose-700 shadow-sm transition">บันทึกที่พัก</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 4: CUSTOM CONFIRMATION DIALOG (NO alert/confirm)              -->
+    <!-- =================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="modal-sheet bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-sakuraRed flex items-center justify-center mx-auto">
+          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-base font-display font-bold text-navyJp">ยืนยันการทำรายการ</h3>
+          <p id="confirm-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">...</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="closeModal('confirm-modal')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">ยกเลิก</button>
+          <button id="confirm-ok-btn" class="py-2.5 rounded-xl bg-sakuraRed hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition">ยืนยัน</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS: CATEGORIES, CITY PRESETS, TEAM & ROLES
+    // =========================================================================
+    const STORAGE_KEY = 'japan_11day_smart_navigator_crud_v2';
+
+    const CATEGORIES = {
+      car:        { emoji: '🚗', label: 'ขับรถเช่า',        cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', pinColor: '#4338CA' },
+      train:      { emoji: '🚆', label: 'รถไฟฟ้า/ชินคันเซ็น', cls: 'bg-blue-50 text-blue-700 border-blue-200',       pinColor: '#1D4ED8' },
+      bus:        { emoji: '🚌', label: 'รถประจำทาง',        cls: 'bg-teal-50 text-teal-700 border-teal-200',       pinColor: '#0F766E' },
+      snow:       { emoji: '❄️', label: 'ลุยหิมะ',           cls: 'bg-sky-50 text-sky-700 border-sky-200',          pinColor: '#0284C7' },
+      strawberry: { emoji: '🍓', label: 'เก็บสตรอว์เบอร์รี',   cls: 'bg-pink-50 text-pink-700 border-pink-200',       pinColor: '#DB2777' },
+      onepiece:   { emoji: '🏴‍☠️', label: 'One Piece',        cls: 'bg-amber-50 text-amber-800 border-amber-300',    pinColor: '#D97706' },
+      food:       { emoji: '🍜', label: 'อาหาร/คาเฟ่',       cls: 'bg-orange-50 text-orange-700 border-orange-200', pinColor: '#EA580C' },
+      hotel:      { emoji: '🏨', label: 'โรงแรม',            cls: 'bg-violet-50 text-violet-700 border-violet-200', pinColor: '#6D28D9' },
+      sightseeing:{ emoji: '⛩️', label: 'ท่องเที่ยว/ช้อป',    cls: 'bg-rose-50 text-rose-700 border-rose-200',       pinColor: '#E11D48' },
+      airport:    { emoji: '✈️', label: 'สนามบิน',           cls: 'bg-slate-100 text-slate-700 border-slate-300',   pinColor: '#334155' }
+    };
+
+    const TRAVEL_MODE_LABELS = {
+      driving: '🚗 ขับรถ',
+      transit: '🚆 รถไฟ/บัส',
+      walking: '🚶 เดินเท้า'
+    };
+
+    const CITY_PRESETS = [
+      { short: 'โตเกียว',     full: 'โตเกียว (Tokyo)',             lat: 35.6895, lng: 139.6917 },
+      { short: 'คาวากุจิโกะ', full: 'คาวากุจิโกะ (Kawaguchiko)',   lat: 35.5162, lng: 138.7547 },
+      { short: 'ยูซาวะ',      full: 'กาล่า ยูซาวะ (Gala Yuzawa)',  lat: 36.9508, lng: 138.7995 },
+      { short: 'ทาคายามะ',    full: 'ทาคายามะ (Takayama)',         lat: 36.1461, lng: 137.2522 },
+      { short: 'เกียวโต',     full: 'เกียวโต (Kyoto)',             lat: 35.0116, lng: 135.7681 },
+      { short: 'โอซาก้า',     full: 'โอซาก้า (Osaka)',             lat: 34.6937, lng: 135.5023 },
+      { short: 'ฟุกุโอกะ',    full: 'ฟุกุโอกะ (Fukuoka)',          lat: 33.5902, lng: 130.4017 },
+      { short: 'คุมาโมโตะ',   full: 'คุมาโมโตะ (Kumamoto)',        lat: 32.8032, lng: 130.7079 },
+      { short: 'ซัปโปโร',     full: 'ซัปโปโร (Sapporo)',           lat: 43.0618, lng: 141.3545 }
+    ];
+
+    const TEAM_MEMBERS = [
+      { name: 'ต้อง',    color: 'bg-navyJp',      lightBg: 'bg-slate-50',   text: 'text-navyJp',      border: 'border-slate-200' },
+      { name: 'ทราย',    color: 'bg-sakuraRed',   lightBg: 'bg-rose-50',    text: 'text-rose-700',    border: 'border-rose-200' },
+      { name: 'ซานต้าร์', color: 'bg-snowBlue',    lightBg: 'bg-sky-50',     text: 'text-sky-700',     border: 'border-sky-200' },
+      { name: 'ตังค์',   color: 'bg-emerald-600', lightBg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' }
+    ];
+
+    const ROLES_META = [
+      { title: 'กัปตัน / คนขับหลัก', desc: 'คุมพวงมาลัย / นำทีมขึ้นรถไฟ-รถบัส', icon: 'car' },
+      { title: 'เนวิเกเตอร์ (GPS)',  desc: 'คีย์ Mapcode ดูชานชาลา & หาที่จอดรถ', icon: 'compass' },
+      { title: 'ตากล้อง & นักสืบ',   desc: 'ถ่ายรูปกลุ่ม 4 คน & หาร้านอร่อยลับๆ', icon: 'camera' },
+      { title: 'ดูแลเสบียง & งบ',    desc: 'คุมกองกลาง ขนม Konbini & เช็กของลืม', icon: 'shopping-bag' }
+    ];
+
+    // =========================================================================
+    // 2. PRE-POPULATED DEMO 11-DAY DATA (ALL REQUESTED ACTIVITIES INCLUDED!)
+    // =========================================================================
+    function getDefaultData() {
+      return {
+        selectedDay: 1,
+        activeTab: 'itinerary',
+        roleOrder: [0, 1, 2, 3],
+        days: [
+          {
+            day: 1, dateLabel: 'วันที่ 1', shortCity: 'โตเกียว', cityName: 'โตเกียว (Tokyo)',
+            title: 'กรุงเทพฯ → นาริตะ → เข้าเมืองโตเกียว',
+            coords: [35.6895, 139.6917],
+            fallbackWeather: { temp: 10, min: 5, max: 13, rain: 10, wind: 11, code: 1 },
+            stops: [
+              { id: 'd1-1', time: '00:30', title: 'บินจากไทย (BKK) → สนามบินนาริตะ (NRT)', category: 'airport', travelMode: 'transit', query: 'Narita International Airport', lat: 35.7720, lng: 140.3929, mapcode: '137 645 224*71', duration: 'เที่ยวบิน ~6 ชม.', note: 'ผ่าน ตม. รับกระเป๋า และซื้อ/เติมเงินบัตร Suica หรือ ICOCA', checked: false, rating: 0 },
+              { id: 'd1-2', time: '10:30', title: 'นั่งรถไฟ Narita Express (N\'EX) เข้าชินจูกุ', category: 'train', travelMode: 'transit', query: 'Shinjuku Station Tokyo', lat: 35.6896, lng: 139.7006, mapcode: '', duration: 'รถไฟ ~85 นาที', note: 'จองที่นั่งระบุเลขเบาะที่เคาน์เตอร์ JR East สะดวกมีที่วางกระเป๋าใบใหญ่', checked: false, rating: 0 },
+              { id: 'd1-3', time: '15:00', title: 'เช็กอิน Hotel Gracery Shinjuku & เดินชิมราเมง', category: 'hotel', travelMode: 'walking', query: 'Hotel Gracery Shinjuku', lat: 35.6951, lng: 139.7021, mapcode: '676 312*14', duration: 'เดิน 5 นาที', note: 'โรงแรมหัวก็อตซิลล่า พักผ่อนเตรียมตัวลุยชินคันเซ็นพรุ่งนี้', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 2, dateLabel: 'วันที่ 2', shortCity: 'ยูซาวะ', cityName: 'กาล่า ยูซาวะ (Gala Yuzawa)',
+            title: 'นั่งชินคันเซ็นไปลุยหิมะ Gala Yuzawa ❄️',
+            coords: [36.9508, 138.7995],
+            fallbackWeather: { temp: -1, min: -5, max: 2, rain: 60, wind: 14, code: 73 },
+            stops: [
+              { id: 'd2-1', time: '07:40', title: 'ขึ้นชินคันเซ็น Joetsu Shinkansen (สถานีโตเกียว)', category: 'train', travelMode: 'transit', query: 'Tokyo Station Shinkansen', lat: 35.6812, lng: 139.7671, mapcode: '', duration: 'ชินคันเซ็น ~75 นาที', note: 'ลงถึงหน้าลานสกี GALA Yuzawa Station เลย! เตรียมซื้อข้าวกล่องเอกิเบนขึ้นไปกินบนรถ', checked: false, rating: 0 },
+              { id: 'd2-2', time: '09:30', title: 'ลุยหิมะ & เล่นสกี/สเลดจ์ที่ Gala Yuzawa Snow Resort', category: 'snow', travelMode: 'walking', query: 'GALA Yuzawa Snow Resort', lat: 36.9508, lng: 138.7995, mapcode: '253 451 112*45', duration: 'อยู่ในสถานี', note: 'เช่าชุดกันหิมะ ถุงมือ รองเท้าบูทได้ที่เคาน์เตอร์ชั้น 2 นั่งกระเช้ากอนโดล่าขึ้นลานหิมะ', checked: false, rating: 0 },
+              { id: 'd2-3', time: '16:30', title: 'นั่งชินคันเซ็นกลับโตเกียว & ทานเนื้อย่างชินจูกุ', category: 'food', travelMode: 'transit', query: 'Shinjuku Yakiniku', lat: 35.6938, lng: 139.7034, mapcode: '', duration: 'ชินคันเซ็น ~75 นาที', note: 'แวะแช่ออนเซ็นที่สถานี Gala ก่อนกลับ หรือกลับมาฉลองมื้อเย็นที่ชินจูกุ', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 3, dateLabel: 'วันที่ 3', shortCity: 'โตเกียว', cityName: 'โตเกียว (Tokyo)',
+            title: 'ตะลุย One Piece ชิบูย่า 🏴‍☠️ + รถไฟเที่ยวโตเกียว',
+            coords: [35.6595, 139.7004],
+            fallbackWeather: { temp: 11, min: 5, max: 14, rain: 15, wind: 10, code: 2 },
+            stops: [
+              { id: 'd3-1', time: '09:30', title: 'วัดเซ็นโซจิ (อาซากุสะ) นั่งรถไฟใต้ดิน Ginza Line', category: 'sightseeing', travelMode: 'transit', query: 'Senso-ji Temple Asakusa', lat: 35.7148, lng: 139.7967, mapcode: '', duration: 'รถไฟ ~25 นาที', note: 'ถ่ายรูปโคมแดง คามินาริมง และชิมขนมถนนนากามิเสะ', checked: false, rating: 0 },
+              { id: 'd3-2', time: '13:30', title: 'ONE PIECE Mugiwara Store สาขาชิบูย่า (Shibuya MAGNET)', category: 'onepiece', travelMode: 'transit', query: 'ONE PIECE Mugiwara Store Shibuya', lat: 35.6598, lng: 139.7009, mapcode: '', duration: 'รถไฟ ~30 นาที', note: 'ร้านทางการหมวกฟาง! ถ่ายรูปกับหุ่นลูฟี่-โซโล และช้อปของสะสม Limited ญี่ปุ่น', checked: false, rating: 0 },
+              { id: 'd3-3', time: '17:00', title: 'ห้าแยกชิบูย่า & ชมวิว Shibuya Sky', category: 'sightseeing', travelMode: 'walking', query: 'Shibuya Sky Tokyo', lat: 35.6584, lng: 139.7022, mapcode: '', duration: 'เดิน 3 นาที', note: 'จองตั๋วรอบพระอาทิตย์ตกไว้ล่วงหน้า วิวสวยอลังการทั้งเมืองโตเกียว', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 4, dateLabel: 'วันที่ 4', shortCity: 'คาวากุจิโกะ', cityName: 'คาวากุจิโกะ (Kawaguchiko)',
+            title: 'รับรถเช่า 🚗 → เก็บสตรอว์เบอร์รี 🍓 → ฟูจิคาวากุจิโกะ',
+            coords: [35.5162, 138.7547],
+            fallbackWeather: { temp: 8, min: 2, max: 11, rain: 10, wind: 9, code: 1 },
+            stops: [
+              { id: 'd4-1', time: '08:30', title: 'รับรถเช่า Toyota Rent a Car ชินจูกุ (เช็กยางหิมะ & ETC)', category: 'car', travelMode: 'walking', query: 'Toyota Rent a Car Shinjuku', lat: 35.6915, lng: 139.6968, mapcode: '645 771*42', duration: 'เดิน 8 นาที', note: 'ตรวจรอยรอบคัน เช็กการ์ด ETC และยืนยันว่ามียางหิมะ (Studless Tire)', checked: false, rating: 0 },
+              { id: 'd4-2', time: '11:00', title: 'เก็บสตรอว์เบอร์รีสดจากต้น (Yamanashi Strawberry Farm)', category: 'strawberry', travelMode: 'driving', query: 'Ichigo Kari Center Yamanashi', lat: 35.6540, lng: 138.6895, mapcode: '59 387 540*21', duration: 'ขับรถ ~1 ชม. 45 น.', note: 'บุฟเฟต์เก็บกินสดในโรงเรือนอุ่นๆ 30 นาที พันธุ์ Akihime หวานฉ่ำมาก (เตรียมทิชชู่เปียก)', checked: false, rating: 0 },
+              { id: 'd4-3', time: '14:30', title: 'สวนโออิชิ (Oishi Park) ริมทะเลสาบคาวากุจิโกะ', category: 'sightseeing', travelMode: 'driving', query: 'Oishi Park Kawaguchiko', lat: 35.5228, lng: 138.7460, mapcode: '161 362 473*33', duration: 'ขับรถ ~40 นาที', note: 'ชมวิวฟูจิเต็มตา จอดรถฟรี แวะชิมซอฟต์ครีมบลูเบอร์รี', checked: false, rating: 0 },
+              { id: 'd4-4', time: '17:00', title: 'เช็กอิน Kukuna Onsen Ryokan (แช่ออนเซ็นวิวฟูจิ)', category: 'hotel', travelMode: 'driving', query: 'Kukuna Kawaguchiko', lat: 35.5112, lng: 138.7699, mapcode: '161 304 574*11', duration: 'ขับรถ ~8 นาที', note: 'จอดรถฟรีหน้าโรงแรม แช่ออนเซ็นและทานมื้อเย็นไคเซกิ', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 5, dateLabel: 'วันที่ 5', shortCity: 'ทาคายามะ', cityName: 'ทาคายามะ (Takayama)',
+            title: 'ขับรถชมวิวแอลป์ญี่ปุ่น 🚗 → เมืองเก่าทาคายามะ',
+            coords: [36.1461, 137.2522],
+            fallbackWeather: { temp: 4, min: -2, max: 8, rain: 30, wind: 8, code: 3 },
+            stops: [
+              { id: 'd5-1', time: '08:30', title: 'เจดีย์แดง Chureito Pagoda (มุมมหาชนฟูจิ)', category: 'sightseeing', travelMode: 'driving', query: 'Chureito Pagoda Fujiyoshida', lat: 35.5011, lng: 138.8014, mapcode: '161 247 063*65', duration: 'ขับรถ ~12 นาที', note: 'ขึ้นบันได 398 ขั้น ตอนเช้าแสงสวยคนยังไม่แน่น', checked: false, rating: 0 },
+              { id: 'd5-2', time: '13:30', title: 'เดินเมืองเก่าซันมาจิซูจิ (Sanmachi Suji) & ซูชิเนื้อฮิดะ', category: 'food', travelMode: 'driving', query: 'Sanmachi Suji Takayama', lat: 36.1426, lng: 137.2597, mapcode: '191 196 314*04', duration: 'ขับรถ ~3 ชม.', note: 'ชิมซูชิเนื้อฮิดะบนขนมเซมเบ้ และชิมสาเกท้องถิ่น', checked: false, rating: 0 },
+              { id: 'd5-3', time: '17:30', title: 'เช็กอิน Wat Hotel & Spa Hida Takayama', category: 'hotel', travelMode: 'driving', query: 'Wat Hotel & Spa Hida Takayama', lat: 36.1394, lng: 137.2546, mapcode: '191 165 654*73', duration: 'ขับรถ ~5 นาที', note: 'มีบ่อออนเซ็นส่วนตัวให้จองฟรี ที่จอดรถ ¥800/คืน', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 6, dateLabel: 'วันที่ 6', shortCity: 'เกียวโต', cityName: 'เกียวโต (Kyoto)',
+            title: 'ชิราคาวาโกะหิมะขาว ❄️ → ขับรถล่องใต้เข้าเกียวโต',
+            coords: [35.0116, 135.7681],
+            fallbackWeather: { temp: 9, min: 3, max: 12, rain: 20, wind: 10, code: 2 },
+            stops: [
+              { id: 'd6-1', time: '09:00', title: 'หมู่บ้านมรดกโลกชิราคาวาโกะ (Shirakawa-go)', category: 'snow', travelMode: 'driving', query: 'Shirakawa-go Village', lat: 36.2566, lng: 136.9066, mapcode: '549 019 250*25', duration: 'ขับรถ ~50 นาที', note: 'ชมบ้านทรงกัชโชสึคุริ ขึ้นจุดชมวิว Shiroyama (มีรถชัทเทิลบัสขึ้นจุดชมวิว ¥200)', checked: false, rating: 0 },
+              { id: 'd6-2', time: '15:30', title: 'เดินเล่นย่านกิออน (Gion) & วัดคิโยมิสึเดระ', category: 'sightseeing', travelMode: 'driving', query: 'Gion Kyoto', lat: 35.0037, lng: 135.7751, mapcode: '7 588 041*55', duration: 'ขับรถ ~3 ชม. 15 น.', note: 'จอดรถที่ลาน Coin Parking ใกล้โรงแรมแล้วเดินเที่ยวตอนเย็น', checked: false, rating: 0 },
+              { id: 'd6-3', time: '19:00', title: 'เช็กอิน Mitsui Garden Hotel Kyoto', category: 'hotel', travelMode: 'driving', query: 'Mitsui Garden Hotel Kyoto Shinmachi Bettei', lat: 35.0036, lng: 135.7568, mapcode: '7 586 581*19', duration: 'ขับรถ ~10 นาที', note: 'โรงแรมสไตล์ญี่ปุ่นร่วมสมัย มีบ่ออาบน้ำรวมให้ผ่อนคลายหลังขับรถไกล', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 7, dateLabel: 'วันที่ 7', shortCity: 'โอซาก้า', cityName: 'โอซาก้า (Osaka)',
+            title: 'นั่งรถบัสเที่ยวเกียวโต 🚌 → ขับรถเข้าโอซาก้า',
+            coords: [34.6937, 135.5023],
+            fallbackWeather: { temp: 12, min: 6, max: 15, rain: 15, wind: 11, code: 1 },
+            stops: [
+              { id: 'd7-1', time: '08:30', title: 'นั่งรถประจำทางเกียวโต (Kyoto City Bus) ไปวัดทองคำ Kinkaku-ji', category: 'bus', travelMode: 'transit', query: 'Kinkaku-ji Temple Kyoto', lat: 35.0394, lng: 135.7292, mapcode: '', duration: 'รถบัสสาย 205 (~35 น.)', note: 'ขึ้นประตูหลังแตะบัตร ICOCA ตอนลงประตูหน้า (ค่าโดยสาร ¥230)', checked: false, rating: 0 },
+              { id: 'd7-2', time: '12:00', title: 'ศาลเจ้าฟูชิมิอินาริ (เสาโทริอิหมื่นต้น)', category: 'sightseeing', travelMode: 'driving', query: 'Fushimi Inari Taisha Kyoto', lat: 34.9671, lng: 135.7727, mapcode: '7 438 117*30', duration: 'ขับรถ ~30 นาที', note: 'ขับรถรับของจากโรงแรมแล้วแวะก่อนยิงตรงเข้าโอซาก้า', checked: false, rating: 0 },
+              { id: 'd7-3', time: '17:00', title: 'เช็กอิน Cross Hotel Osaka & ตะลุยโดทงโบริ', category: 'food', travelMode: 'driving', query: 'Cross Hotel Osaka', lat: 34.6701, lng: 135.5008, mapcode: '1 315 510*17', duration: 'ขับรถ ~50 นาที', note: 'จอดรถที่ตึกโรงแรม (¥2,000/คืน) เดินไปป้ายกูลิโกะ 2 นาที!', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 8, dateLabel: 'วันที่ 8', shortCity: 'โอซาก้า', cityName: 'โอซาก้า (Osaka)',
+            title: 'โอซาก้าเต็มวัน: USJ / ตลาดคุโรมง & One Piece Store 🏴‍☠️',
+            coords: [34.6654, 135.4323],
+            fallbackWeather: { temp: 13, min: 7, max: 16, rain: 10, wind: 10, code: 1 },
+            stops: [
+              { id: 'd8-1', time: '08:30', title: 'Universal Studios Japan (USJ) นั่งรถไฟ JR', category: 'train', travelMode: 'transit', query: 'Universal Studios Japan Osaka', lat: 34.6654, lng: 135.4323, mapcode: '', duration: 'รถไฟ ~25 นาที', note: 'พักพวงมาลัย 1 วัน! ลุย Super Nintendo World หรือเลือกสายกินไปตลาดปลาคุโรมง', checked: false, rating: 0 },
+              { id: 'd8-2', time: '17:30', title: 'ONE PIECE Mugiwara Store สาขาโอซาก้า (Abeno Q\'s Mall)', category: 'onepiece', travelMode: 'transit', query: 'ONE PIECE Mugiwara Store Osaka Abeno', lat: 34.6442, lng: 135.5117, mapcode: '', duration: 'รถไฟ ~20 นาที', note: 'เก็บตกของสะสม One Piece สาขาคันไซ และแวะช้อปปิ้งชินไซบาชิต่อ', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 9, dateLabel: 'วันที่ 9', shortCity: 'นาโกย่า', cityName: 'นาโกย่า (Nagoya)',
+            title: 'โอซาก้า → ขับรถแวะจุดพักรถ & ปราสาทนาโกย่า 🚗',
+            coords: [35.1815, 136.9066],
+            fallbackWeather: { temp: 11, min: 5, max: 14, rain: 20, wind: 12, code: 2 },
+            stops: [
+              { id: 'd9-1', time: '11:30', title: 'ปราสาทนาโกย่า & ข้าวหน้าปลาไหล Hitsumabushi', category: 'food', travelMode: 'driving', query: 'Nagoya Castle', lat: 35.1856, lng: 136.8990, mapcode: '4 348 168*55', duration: 'ขับรถ ~2 ชม. 15 น.', note: 'จัดมื้อเด็ดข้าวหน้าปลาไหลย่าง 3 สไตล์ร้าน Atsuta Horaiken', checked: false, rating: 0 },
+              { id: 'd9-2', time: '16:00', title: 'เช็กอิน Nagoya JR Gate Tower Hotel', category: 'hotel', travelMode: 'driving', query: 'Nagoya JR Gate Tower Hotel', lat: 35.1722, lng: 136.8825, mapcode: '4 287 540*22', duration: 'ขับรถ ~15 นาที', note: 'มื้อดึกห้ามพลาดปีกไก่ทอดยามะจัง (Sekai no Yamachan)', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 10, dateLabel: 'วันที่ 10', shortCity: 'โตเกียว', cityName: 'โตเกียว (Tokyo)',
+            title: 'นาโกย่า → คืนรถเช่าโตเกียว 🚗 → ช้อปปิ้งส่งท้าย',
+            coords: [35.6938, 139.7034],
+            fallbackWeather: { temp: 12, min: 6, max: 15, rain: 10, wind: 11, code: 1 },
+            stops: [
+              { id: 'd10-1', time: '11:30', title: 'จุดพักรถ Ebina SA (ชิมเมลอนปังชื่อดัง)', category: 'car', travelMode: 'driving', query: 'Ebina Service Area Upbound', lat: 35.4292, lng: 139.4063, mapcode: '15 622 254*80', duration: 'ขับรถ ~3 ชม. 20 น.', note: 'จุดพักรถที่ใหญ่และของกินเยอะที่สุดบนทางด่วน Tomei', checked: false, rating: 0 },
+              { id: 'd10-2', time: '15:00', title: 'เติมน้ำมัน Regular เต็มถัง & คืนรถเช่าชินจูกุ', category: 'car', travelMode: 'driving', query: 'Toyota Rent a Car Shinjuku', lat: 35.6915, lng: 139.6968, mapcode: '645 771*42', duration: 'ขับรถ ~55 นาที', note: 'เก็บใบเสร็จน้ำมัน เคลียร์ค่าทางด่วน ETC และตรวจของบนรถให้ครบ', checked: false, rating: 0 },
+              { id: 'd10-3', time: '18:00', title: 'เช็กอิน Shinjuku Prince Hotel & ช้อป Don Quijote', category: 'hotel', travelMode: 'walking', query: 'Shinjuku Prince Hotel', lat: 35.6941, lng: 139.7005, mapcode: '676 191*63', duration: 'เดิน 5 นาที', note: 'จัดกระเป๋าใบใหญ่ ชั่งน้ำหนักให้ไม่เกินเกณฑ์ก่อนกลับพรุ่งนี้', checked: false, rating: 0 }
+            ]
+          },
+          {
+            day: 11, dateLabel: 'วันที่ 11', shortCity: 'กลับไทย', cityName: 'นาริตะ (Narita)',
+            title: 'เก็บตกของฝาก → นาริตะ → บินกลับประเทศไทย ✈️',
+            coords: [35.7720, 140.3929],
+            fallbackWeather: { temp: 12, min: 6, max: 15, rain: 15, wind: 13, code: 2 },
+            stops: [
+              { id: 'd11-1', time: '10:00', title: 'เดินตลาดอะเมโยโกะ (อุเอโนะ) เก็บตกของฝาก', category: 'sightseeing', travelMode: 'transit', query: 'Ameyoko Market Ueno', lat: 35.7101, lng: 139.7745, mapcode: '', duration: 'รถไฟ ~20 นาที', note: 'ฝากกระเป๋าที่ตู้ล็อกเกอร์สถานี Keisei Ueno ก่อนเดินซื้อขนม', checked: false, rating: 0 },
+              { id: 'd11-2', time: '13:30', title: 'นั่งรถไฟ Keisei Skyliner ไปสนามบินนาริตะ (NRT)', category: 'train', travelMode: 'transit', query: 'Narita International Airport', lat: 35.7720, lng: 140.3929, mapcode: '', duration: 'รถไฟ ~41 นาที', note: 'เร็วที่สุดจากอุเอโนะถึงนาริตะ เช็กอินโหลดกระเป๋าและช้อป Duty Free', checked: false, rating: 0 },
+              { id: 'd11-3', time: '17:30', title: 'บินกลับกรุงเทพฯ (NRT → BKK) โดยสวัสดิภาพ!', category: 'airport', travelMode: 'transit', query: 'Suvarnabhumi Airport', lat: 35.7720, lng: 140.3929, mapcode: '', duration: 'เที่ยวบิน ~6 ชม. 30 น.', note: 'เปิดแท็บ "ทีม&แชร์แผน" ดูสรุปสถานที่และโรงแรมขวัญใจทั้ง 4 คน', checked: false, rating: 0 }
+            ]
+          }
+        ],
+        hotels: [
+          { id: 'h1', night: 'Day 1–3 (3 คืน)', city: 'โตเกียว', name: 'Hotel Gracery Shinjuku', checkin: '14:00', checkout: '11:00', parking: 'ยังไม่ได้รับรถเช่า (เดินจากสถานี 5 น.)', ref: 'BKG-2026-001', mapcode: '676 312*14', query: 'Hotel Gracery Shinjuku', rating: 0 },
+          { id: 'h2', night: 'Day 4 (1 คืน)', city: 'คาวากุจิโกะ', name: 'Kukuna Onsen Ryokan', checkin: '15:00', checkout: '10:00', parking: 'จอดฟรีหน้าโรงแรม (Free Parking)', ref: 'AGD-884120', mapcode: '161 304 574*11', query: 'Kukuna Kawaguchiko', rating: 0 },
+          { id: 'h3', night: 'Day 5 (1 คืน)', city: 'ทาคายามะ', name: 'Wat Hotel & Spa Hida Takayama', checkin: '15:00', checkout: '11:00', parking: 'ที่จอดรถโรงแรม ¥800/คืน', ref: 'AGD-884355', mapcode: '191 165 654*73', query: 'Wat Hotel & Spa Hida Takayama', rating: 0 },
+          { id: 'h4', night: 'Day 6 (1 คืน)', city: 'เกียวโต', name: 'Mitsui Garden Hotel Kyoto', checkin: '15:00', checkout: '11:00', parking: 'Coin Parking ใกล้โรงแรม', ref: 'TRP-991042', mapcode: '7 586 581*19', query: 'Mitsui Garden Hotel Kyoto Shinmachi Bettei', rating: 0 },
+          { id: 'h5', night: 'Day 7–8 (2 คืน)', city: 'โอซาก้า', name: 'Cross Hotel Osaka', checkin: '15:00', checkout: '11:00', parking: 'ที่จอดตึกโรงแรม ¥2,000/คืน', ref: 'BKG-553201', mapcode: '1 315 510*17', query: 'Cross Hotel Osaka', rating: 0 },
+          { id: 'h6', night: 'Day 9 (1 คืน)', city: 'นาโกย่า', name: 'Nagoya JR Gate Tower Hotel', checkin: '15:00', checkout: '11:00', parking: 'อาคารจอด JR Towers ¥2,200/คืน', ref: 'TRP-772911', mapcode: '4 287 540*22', query: 'Nagoya JR Gate Tower Hotel', rating: 0 },
+          { id: 'h7', night: 'Day 10 (1 คืน)', city: 'โตเกียว', name: 'Shinjuku Prince Hotel', checkin: '13:00', checkout: '11:00', parking: 'คืนรถเช่าแล้ว (ใกล้สถานีรถไฟ)', ref: 'BKG-2026-999', mapcode: '676 191*63', query: 'Shinjuku Prince Hotel', rating: 0 }
+        ],
+        checklist: [
+          { id: 'c1', text: 'พาสปอร์ตครบ 4 เล่ม (ต้อง, ทราย, ซานต้าร์, ตังค์)', checked: false },
+          { id: 'c2', text: 'ใบขับขี่สากล (IDP) + ใบขับขี่ไทยตัวจริง', checked: false },
+          { id: 'c3', text: 'บัตร IC Card (Suica / ICOCA) & บัตรทางด่วน ETC', checked: false },
+          { id: 'c4', text: '❄️ อุปกรณ์ลุยหิมะ: เสื้อกันน้ำ, ถุงมือ, รองเท้ากันลื่น, ถุงร้อน Kairo', checked: false },
+          { id: 'c5', text: 'สายชาร์จมือถือ / Powerbank / หัวแปลงปลั๊ก / Pocket Wi-Fi', checked: false },
+          { id: 'c6', text: 'กุญแจรถเช่า & คืนคีย์การ์ดโรงแรมก่อนออกเดินทาง', checked: false }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (LOCALSTORAGE AUTO-SAVE)
+    // =========================================================================
+    let appState = getDefaultData();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length === 11) {
+            appState = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Failed to load state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Failed to save state:', e);
+      }
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    // =========================================================================
+    // 4. MAP & WEATHER CACHE
+    // =========================================================================
+    let mapInstance = null;
+    let mapLayerGroup = null;
+    let userGpsMarker = null;
+    let userCoords = null;
+    const weatherCache = {};
+
+    // =========================================================================
+    // 5. UTILITIES: TOAST, CLIPBOARD, GOOGLE MAPS URL, ESCAPE HTML
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (!text) return;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'คัดลอกเรียบร้อยแล้ว');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Parse "lat, lng" if user enters coordinates in query field
+    function parseLatLng(str) {
+      if (!str) return null;
+      const m = String(str).trim().match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
+      if (m) {
+        const lat = parseFloat(m[1]);
+        const lng = parseFloat(m[3]);
+        if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) return [lat, lng];
+      }
+      return null;
+    }
+
+    // Build Google Maps Directions URL with exact travelmode (driving | transit | walking)
+    function buildGoogleMapsUrl(stop) {
+      const mode = stop.travelMode || 'driving';
+      const destination = stop.query && stop.query.trim()
+        ? stop.query.trim()
+        : (stop.lat && stop.lng ? `${stop.lat},${stop.lng}` : stop.title);
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=${encodeURIComponent(mode)}`;
+    }
+
+    function buildHotelMapsUrl(hotel) {
+      const dest = (hotel.query && hotel.query.trim()) ? hotel.query.trim() : `${hotel.name} ${hotel.city || 'Japan'}`;
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+    }
+
+    function searchNearby(query) {
+      const dayData = getCurrentDay();
+      const target = userCoords || (dayData ? dayData.coords : [35.6895, 139.6917]);
+      const url = `https://www.google.com/maps/search/${encodeURIComponent(query)}/@${target[0]},${target[1]},14z`;
+      window.open(url, '_blank', 'noopener');
+      showToast('กำลังเปิด Google Maps ค้นหาใกล้จุดนี้...');
+    }
+
+    function getCurrentDay() {
+      return appState.days.find(d => d.day === appState.selectedDay) || appState.days[0];
+    }
+
+    // =========================================================================
+    // 6. MODAL HELPERS & CUSTOM CONFIRM DIALOG
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    let confirmCallback = null;
+    function showConfirmDialog(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCallback = onConfirm;
+      openModal('confirm-modal');
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      closeModal('confirm-modal');
+      if (typeof confirmCallback === 'function') {
+        confirmCallback();
+        confirmCallback = null;
+      }
+    });
+
+    // =========================================================================
+    // 7. NAVIGATION & PROGRESS BAR
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      saveState();
+
+      const tabs = ['itinerary', 'hotels', 'drive', 'team'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('text-sakuraRed', 'bg-sakuraSoft', 'font-semibold');
+          btn.classList.remove('text-slate-500');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('text-sakuraRed', 'bg-sakuraSoft', 'font-semibold');
+          btn.classList.add('text-slate-500');
+        }
+      });
+
+      if (tabName === 'itinerary' && mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 120);
+      }
+      if (tabName === 'hotels') renderHotels();
+      if (tabName === 'drive') renderChecklist();
+      if (tabName === 'team') renderTeamAndSummary();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function updateHeaderProgress() {
+      let total = 0, checked = 0;
+      appState.days.forEach(d => {
+        d.stops.forEach(s => {
+          total++;
+          if (s.checked) checked++;
+        });
+      });
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('header-progress-text').textContent = `${checked} / ${total} จุด (${pct}%)`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 8. TAB 1: ITINERARY, WEATHER, SMART OUTFIT, MAP & FULL CRUD TIMELINE
+    // =========================================================================
+    function renderDaySelector() {
+      const container = document.getElementById('day-selector');
+      container.innerHTML = appState.days.map(d => {
+        const isActive = d.day === appState.selectedDay;
+        const doneCount = d.stops.filter(s => s.checked).length;
+        const allDone = d.stops.length > 0 && doneCount === d.stops.length;
+
+        return `
+          <button onclick="selectDay(${d.day})"
+            class="shrink-0 px-3.5 py-2 rounded-2xl border text-left transition-all active:scale-95 ${
+              isActive
+                ? 'bg-navyJp text-white border-navyJp shadow-md'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+            }">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-[11px] font-bold">Day ${d.day}</span>
+              ${allDone ? `<i data-lucide="check-circle-2" class="w-3 h-3 ${isActive ? 'text-emerald-300' : 'text-matcha'}"></i>` : ''}
+            </div>
+            <div class="text-[10.5px] mt-0.5 truncate max-w-[78px] ${isActive ? 'text-sky-200' : 'text-slate-500'}">${escapeHtml(d.shortCity)}</div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectDay(dayNum) {
+      appState.selectedDay = dayNum;
+      saveState();
+      renderDaySelector();
+      renderDayContent();
+    }
+
+    function renderDayContent() {
+      const dayData = getCurrentDay();
+      if (!dayData) return;
+
+      document.getElementById('day-badge').textContent = `Day ${dayData.day}`;
+      document.getElementById('day-date-badge').textContent = dayData.dateLabel || `วันที่ ${dayData.day}`;
+      document.getElementById('day-title').textContent = dayData.title;
+      document.getElementById('day-city-label').querySelector('span').textContent = dayData.cityName;
+
+      // Unique activity category pills on Day Banner
+      const uniqueCats = [...new Set(dayData.stops.map(s => s.category))];
+      document.getElementById('day-activity-tags').innerHTML = uniqueCats.map(catKey => {
+        const c = CATEGORIES[catKey] || CATEGORIES.sightseeing;
+        return `<span class="text-[10px] font-medium bg-white/15 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">${c.emoji} ${c.label}</span>`;
+      }).join('');
+
+      loadWeatherForDay(dayData);
+      renderMapForDay(dayData);
+      renderTimeline(dayData);
+      lucide.createIcons();
+    }
+
+    // Weather API + Smart Activity-Aware Outfit Recommendation
+    function interpretWeatherCode(code) {
+      if (code === 0) return 'ฟ้าใส';
+      if (code <= 3) return 'เมฆบางส่วน';
+      if (code <= 48) return 'มีหมอก';
+      if (code <= 67) return 'มีฝนตก';
+      if (code <= 77) return 'หิมะตก ❄️';
+      if (code <= 82) return 'ฝนเป็นช่วงๆ';
+      return 'พายุฝน';
+    }
+
+    async function loadWeatherForDay(dayData) {
+      document.getElementById('weather-city').textContent = `${dayData.cityName} (${dayData.coords[0].toFixed(2)}, ${dayData.coords[1].toFixed(2)})`;
+      const cacheKey = `${dayData.coords[0].toFixed(2)},${dayData.coords[1].toFixed(2)}`;
+
+      if (weatherCache[cacheKey]) {
+        applyWeatherUI(weatherCache[cacheKey], dayData, true);
+        return;
+      }
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${dayData.coords[0]}&longitude=${dayData.coords[1]}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Weather API failed');
+        const data = await res.json();
+        const parsed = {
+          temp: Math.round(data.current.temperature_2m),
+          min: Math.round(data.daily.temperature_2m_min[0]),
+          max: Math.round(data.daily.temperature_2m_max[0]),
+          rain: data.daily.precipitation_probability_max[0] ?? 10,
+          wind: Math.round(data.current.wind_speed_10m),
+          code: data.current.weather_code
+        };
+        weatherCache[cacheKey] = parsed;
+        applyWeatherUI(parsed, dayData, true);
+      } catch (e) {
+        applyWeatherUI(dayData.fallbackWeather || { temp: 10, min: 4, max: 13, rain: 15, wind: 10, code: 2 }, dayData, false);
+      }
+    }
+
+    function applyWeatherUI(w, dayData, isLive) {
+      const badge = document.getElementById('weather-source-badge');
+      badge.textContent = isLive ? 'Live Open-Meteo' : 'ข้อมูลประมาณการ';
+      badge.className = isLive
+        ? 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0'
+        : 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 shrink-0';
+
+      document.getElementById('weather-temp').textContent = `${w.temp}°C`;
+      document.getElementById('weather-minmax').textContent = `ต่ำ ${w.min}° / สูง ${w.max}°`;
+      document.getElementById('weather-rain').textContent = `${w.rain}%`;
+      document.getElementById('weather-desc').textContent = interpretWeatherCode(w.code);
+      document.getElementById('weather-wind').textContent = `${w.wind} กม./ชม.`;
+
+      // Detect activities in this day
+      const cats = dayData.stops.map(s => s.category);
+      const hasSnow = cats.includes('snow');
+      const hasCar = cats.includes('car') || dayData.stops.some(s => s.travelMode === 'driving');
+      const hasStrawberry = cats.includes('strawberry');
+      const hasTransit = cats.includes('train') || cats.includes('bus');
+
+      const advices = [];
+      if (w.min <= 4) {
+        advices.push('อากาศหนาวจัด แนะนำ Heattech Ultra Warm + เสื้อไหมพรม + เสื้อขนเป็ด/โค้ทกันลม');
+      } else if (w.min <= 11) {
+        advices.push('อากาศเย็นสบายถึงหนาว แนะนำใส่แบบ Layer ถอดง่ายเมื่อขึ้นรถไฟหรือรถเช่าที่เปิดฮีตเตอร์');
+      } else {
+        advices.push('อากาศกำลังดี แนะนำเสื้อแขนยาวสบายๆ พกแจ็คเก็ตบางๆ กันลมช่วงเย็น');
+      }
+
+      if (hasSnow) {
+        advices.push('❄️ วันนี้มีกิจกรรมลุยหิมะ: เตรียมชุดกันน้ำ ถุงมือกันหิมะ หมวกไหมพรม และรองเท้าบูทกันลื่น' + (hasCar ? ' (และต้องใช้ยางหิมะ Studless Tire!)' : ''));
+      }
+      if (hasStrawberry) {
+        advices.push('🍓 เก็บสตรอว์เบอร์รี: ในโรงเรือนจะค่อนข้างอุ่น แนะนำใส่เสื้อคลุมที่ถอดออกได้สะดวก');
+      }
+      if (w.rain >= 40 && !hasSnow) {
+        advices.push('☔ มีโอกาสฝนตก พกร่มพับหรือเสื้อกันฝนติดกระเป๋า');
+      }
+
+      document.getElementById('outfit-advice').textContent = advices.join(' • ');
+
+      // Carry checklist chips
+      const chips = ['รองเท้าเดินสบาย'];
+      if (hasSnow) chips.push('❄️ ชุดกันน้ำ & ถุงมือ', 'ถุงร้อน Kairo');
+      if (hasCar) chips.push('🚗 ใบขับขี่สากล & ETC');
+      if (hasTransit) chips.push('🚆 บัตร Suica/ICOCA');
+      if (hasStrawberry) chips.push('🍓 ทิชชู่เปียก');
+      if (w.rain >= 30) chips.push('☔ ร่มพับ');
+      chips.push('Powerbank & พาสปอร์ต');
+
+      document.getElementById('carry-checklist').innerHTML = chips.map(item => `
+        <span class="inline-flex items-center gap-1 text-[10.5px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium">
+          <i data-lucide="check" class="w-3 h-3 text-matcha"></i>
+          ${item}
+        </span>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Leaflet Map
+    function initMap() {
+      mapInstance = L.map('trip-map', { zoomControl: false }).setView([35.6895, 139.6917], 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 18
+      }).addTo(mapInstance);
+      L.control.zoom({ position: 'bottomright' }).addTo(mapInstance);
+      mapLayerGroup = L.layerGroup().addTo(mapInstance);
+    }
+
+    function renderMapForDay(dayData) {
+      if (!mapInstance) initMap();
+      mapLayerGroup.clearLayers();
+
+      const latLngs = [];
+      dayData.stops.forEach((stop, idx) => {
+        const parsedQueryCoords = parseLatLng(stop.query);
+        let lat = parsedQueryCoords ? parsedQueryCoords[0] : stop.lat;
+        let lng = parsedQueryCoords ? parsedQueryCoords[1] : stop.lng;
+
+        // Fallback near day's main city if newly added without exact coords
+        if (!lat || !lng) {
+          lat = dayData.coords[0] + (idx * 0.004);
+          lng = dayData.coords[1] + (idx * 0.004);
+        }
+
+        const cat = CATEGORIES[stop.category] || CATEGORIES.sightseeing;
+        const pinColor = stop.checked ? '#15803D' : cat.pinColor;
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-pin" style="background-color:${pinColor};">${idx + 1}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -14]
+        });
+
+        const marker = L.marker([lat, lng], { icon }).addTo(mapLayerGroup);
+        const navUrl = buildGoogleMapsUrl(stop);
+        const modeText = TRAVEL_MODE_LABELS[stop.travelMode || 'driving'];
+
+        marker.bindPopup(`
+          <div style="min-width:175px;">
+            <div style="font-size:11px; color:#64748B; font-weight:600;">${cat.emoji} จุดที่ ${idx + 1} • ${stop.time} น.</div>
+            <div style="font-size:13px; font-weight:700; color:#162447; margin:2px 0 8px;">${escapeHtml(stop.title)}</div>
+            <a href="${navUrl}" target="_blank" rel="noopener"
+               style="display:inline-flex; align-items:center; gap:4px; background:#0EA5E9; color:#fff; font-size:11px; font-weight:600; padding:6px 10px; border-radius:8px; text-decoration:none;">
+              นำทาง (${modeText}) ↗
+            </a>
+          </div>
+        `);
+        latLngs.push([lat, lng]);
+      });
+
+      if (latLngs.length > 1) {
+        L.polyline(latLngs, { color: '#162447', weight: 3, opacity: 0.6, dashArray: '6, 8' }).addTo(mapLayerGroup);
+        mapInstance.fitBounds(L.latLngBounds(latLngs), { padding: [36, 36], maxZoom: 13 });
+      } else if (latLngs.length === 1) {
+        mapInstance.setView(latLngs[0], 13);
+      } else {
+        mapInstance.setView(dayData.coords, 11);
+      }
+    }
+
+    function locateUser() {
+      if (!navigator.geolocation) {
+        showToast('เบราว์เซอร์ไม่รองรับ GPS');
+        return;
+      }
+      showToast('กำลังค้นหาตำแหน่ง GPS ปัจจุบัน...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = [pos.coords.latitude, pos.coords.longitude];
+          if (userGpsMarker) mapInstance.removeLayer(userGpsMarker);
+          const gpsIcon = L.divIcon({ className: '', html: '<div class="gps-pulse"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+          userGpsMarker = L.marker(userCoords, { icon: gpsIcon }).addTo(mapInstance).bindPopup('<b>ตำแหน่ง GPS ปัจจุบันของคุณ</b>').openPopup();
+          mapInstance.setView(userCoords, 13, { animate: true });
+          showToast('ปักหมุดตำแหน่งปัจจุบันเรียบร้อย!');
+        },
+        () => showToast('ไม่สามารถเข้าถึง GPS ได้ (ใช้พิกัดเมืองในแผนแทน)'),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    // Timeline Rendering with Full CRUD Controls
+    function renderTimeline(dayData) {
+      const container = document.getElementById('timeline-container');
+      const checkedCount = dayData.stops.filter(s => s.checked).length;
+      document.getElementById('day-checkin-summary').textContent = `เช็กอินแล้ว ${checkedCount} / ${dayData.stops.length} จุด`;
+
+      if (dayData.stops.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-300 text-center space-y-2">
+            <div class="text-2xl">🗺️</div>
+            <div class="text-sm font-bold text-navyJp">ยังไม่มีกิจกรรมในวันนี้</div>
+            <p class="text-xs text-slate-500">กดปุ่ม "+ เพิ่มกิจกรรม" ด้านบนเพื่อวางแผนเที่ยววันนี้ได้เลย</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = dayData.stops.map((stop, idx) => {
+        const cat = CATEGORIES[stop.category] || CATEGORIES.sightseeing;
+        const navUrl = buildGoogleMapsUrl(stop);
+        const modeLabel = TRAVEL_MODE_LABELS[stop.travelMode || 'driving'];
+        const isFirst = idx === 0;
+        const isLast = idx === dayData.stops.length - 1;
+
+        const starsHtml = [1, 2, 3, 4, 5].map(star => `
+          <button onclick="rateStop('${stop.id}', ${star})" class="p-0.5 transition active:scale-125" aria-label="ให้ ${star} ดาว">
+            <i data-lucide="star" class="w-4 h-4 ${star <= (stop.rating || 0) ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}"></i>
+          </button>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border shadow-sm transition-all ${
+            stop.checked ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200/80'
+          }">
+            <!-- Top Row: Number, Time, Category Badge, CRUD Tools -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center text-white shrink-0" style="background-color:${stop.checked ? '#15803D' : cat.pinColor};">${idx + 1}</span>
+                <span class="text-xs font-bold text-navyJp">${escapeHtml(stop.time)} น.</span>
+                <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${cat.cls}">
+                  ${cat.emoji} ${cat.label}
+                </span>
+              </div>
+
+              <!-- Move Up / Down / Edit / Delete -->
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button onclick="moveStop('${stop.id}', -1)" ${isFirst ? 'disabled' : ''} title="เลื่อนขึ้น"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-navyJp hover:bg-slate-100 disabled:opacity-25 transition">
+                  <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                </button>
+                <button onclick="moveStop('${stop.id}', 1)" ${isLast ? 'disabled' : ''} title="เลื่อนลง"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-navyJp hover:bg-slate-100 disabled:opacity-25 transition">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openStopModal('${stop.id}')" title="แก้ไข"
+                  class="p-1.5 rounded-lg text-slate-500 hover:text-snowBlue hover:bg-sky-50 transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="confirmDeleteStop('${stop.id}')" title="ลบ"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-sakuraRed hover:bg-rose-50 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Title & Travel Duration -->
+            <h4 class="text-sm font-bold text-navyJp leading-snug ${stop.checked ? 'text-emerald-900' : ''}">
+              ${escapeHtml(stop.title)}
+            </h4>
+            ${stop.duration ? `<div class="text-[11px] font-medium text-sky-700 mt-1 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${escapeHtml(stop.duration)} • โหมดนำทาง: ${modeLabel}</div>` : ''}
+            ${stop.note ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed bg-slate-50/90 p-2.5 rounded-xl border border-slate-100">${escapeHtml(stop.note)}</p>` : ''}
+
+            <!-- Mapcode Box (if present) -->
+            ${stop.mapcode && stop.mapcode.trim() !== '' && stop.mapcode.trim() !== '-' ? `
+              <div class="mt-2.5 flex items-center justify-between bg-indigo-50/60 border border-indigo-100 rounded-xl px-3 py-1.5">
+                <div class="text-[11px] text-indigo-900">
+                  <span class="font-semibold text-indigo-600">Mapcode:</span>
+                  <span class="font-mono font-bold ml-1">${escapeHtml(stop.mapcode)}</span>
+                </div>
+                <button onclick="copyTextToClipboard('${escapeHtml(stop.mapcode)}', 'คัดลอก Mapcode: ${escapeHtml(stop.mapcode)} แล้ว')"
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-navyJp hover:text-sakuraRed active:scale-95 transition px-2 py-0.5 rounded-lg bg-white border border-indigo-200">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  คัดลอก
+                </button>
+              </div>
+            ` : ''}
+
+            <!-- Action Buttons: 1-Tap Google Maps + Check-in -->
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <a href="${navUrl}" target="_blank" rel="noopener"
+                 class="flex items-center justify-center gap-1.5 bg-snowBlue hover:bg-sky-600 text-white text-xs font-semibold py-2.5 px-2.5 rounded-xl shadow-sm active:scale-95 transition">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">นำทาง (${modeLabel})</span>
+              </a>
+              <button onclick="toggleStopCheckin('${stop.id}')"
+                 class="flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-2.5 rounded-xl border active:scale-95 transition ${
+                   stop.checked
+                     ? 'bg-matcha text-white border-matcha shadow-sm'
+                     : 'bg-white text-navyJp border-slate-300 hover:bg-slate-50'
+                 }">
+                <i data-lucide="${stop.checked ? 'check-circle-2' : 'map-pin'}" class="w-3.5 h-3.5 shrink-0"></i>
+                ${stop.checked ? 'เช็กอินแล้ว!' : 'เช็กอิน'}
+              </button>
+            </div>
+
+            <!-- Star Rating Row -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-500">ความประทับใจจากทีม:</span>
+              <div class="flex items-center gap-0.5">${starsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Stop CRUD Actions
+    function openStopModal(stopId) {
+      const dayData = getCurrentDay();
+      const formTitle = document.getElementById('stop-modal-title');
+      const editIdInput = document.getElementById('stop-edit-id');
+
+      if (stopId) {
+        const stop = dayData.stops.find(s => s.id === stopId);
+        if (!stop) return;
+        formTitle.textContent = 'แก้ไขกิจกรรม';
+        editIdInput.value = stop.id;
+        document.getElementById('stop-time').value = stop.time || '09:00';
+        document.getElementById('stop-title').value = stop.title || '';
+        document.getElementById('stop-category').value = stop.category || 'sightseeing';
+        document.getElementById('stop-query').value = stop.query || '';
+        document.getElementById('stop-mapcode').value = stop.mapcode || '';
+        document.getElementById('stop-duration').value = stop.duration || '';
+        document.getElementById('stop-note').value = stop.note || '';
+        const modeRadio = document.querySelector(`input[name="stop-travel-mode"][value="${stop.travelMode || 'driving'}"]`);
+        if (modeRadio) modeRadio.checked = true;
+      } else {
+        formTitle.textContent = `เพิ่มกิจกรรมใหม่ (Day ${dayData.day})`;
+        editIdInput.value = '';
+        document.getElementById('stop-time').value = '10:00';
+        document.getElementById('stop-title').value = '';
+        document.getElementById('stop-category').value = 'sightseeing';
+        document.getElementById('stop-query').value = '';
+        document.getElementById('stop-mapcode').value = '';
+        document.getElementById('stop-duration').value = '';
+        document.getElementById('stop-note').value = '';
+        document.querySelector('input[name="stop-travel-mode"][value="driving"]').checked = true;
+      }
+      openModal('stop-modal');
+    }
+
+    function saveStopForm(e) {
+      e.preventDefault();
+      const dayData = getCurrentDay();
+      const editId = document.getElementById('stop-edit-id').value;
+      const queryVal = document.getElementById('stop-query').value.trim();
+      const parsedCoords = parseLatLng(queryVal);
+      const selectedMode = document.querySelector('input[name="stop-travel-mode"]:checked')?.value || 'driving';
+
+      const payload = {
+        time: document.getElementById('stop-time').value || '09:00',
+        title: document.getElementById('stop-title').value.trim(),
+        category: document.getElementById('stop-category').value,
+        travelMode: selectedMode,
+        query: queryVal,
+        mapcode: document.getElementById('stop-mapcode').value.trim(),
+        duration: document.getElementById('stop-duration').value.trim(),
+        note: document.getElementById('stop-note').value.trim()
+      };
+
+      if (editId) {
+        const stop = dayData.stops.find(s => s.id === editId);
+        if (stop) {
+          Object.assign(stop, payload);
+          if (parsedCoords) { stop.lat = parsedCoords[0]; stop.lng = parsedCoords[1]; }
+        }
+        showToast('อัปเดตกิจกรรมเรียบร้อยแล้ว');
+      } else {
+        dayData.stops.push({
+          id: uid('stop'),
+          ...payload,
+          lat: parsedCoords ? parsedCoords[0] : dayData.coords[0],
+          lng: parsedCoords ? parsedCoords[1] : dayData.coords[1],
+          checked: false,
+          rating: 0
+        });
+        showToast('เพิ่มกิจกรรมใหม่เรียบร้อยแล้ว');
+      }
+
+      saveState();
+      closeModal('stop-modal');
+      updateHeaderProgress();
+      renderDaySelector();
+      renderDayContent();
+    }
+
+    function confirmDeleteStop(stopId) {
+      const dayData = getCurrentDay();
+      const stop = dayData.stops.find(s => s.id === stopId);
+      if (!stop) return;
+      showConfirmDialog(
+        'ลบกิจกรรมนี้ใช่ไหม?',
+        `ต้องการลบ "${stop.title}" ออกจาก Day ${dayData.day} หรือไม่`,
+        () => {
+          dayData.stops = dayData.stops.filter(s => s.id !== stopId);
+          saveState();
+          updateHeaderProgress();
+          renderDaySelector();
+          renderDayContent();
+          showToast('ลบกิจกรรมออกแล้ว');
+        }
+      );
+    }
+
+    function moveStop(stopId, direction) {
+      const dayData = getCurrentDay();
+      const idx = dayData.stops.findIndex(s => s.id === stopId);
+      const targetIdx = idx + direction;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= dayData.stops.length) return;
+      const temp = dayData.stops[idx];
+      dayData.stops[idx] = dayData.stops[targetIdx];
+      dayData.stops[targetIdx] = temp;
+      saveState();
+      renderDayContent();
+      showToast('จัดเรียงลำดับกิจกรรมใหม่แล้ว');
+    }
+
+    function toggleStopCheckin(stopId) {
+      const dayData = getCurrentDay();
+      const stop = dayData.stops.find(s => s.id === stopId);
+      if (!stop) return;
+      stop.checked = !stop.checked;
+      saveState();
+      updateHeaderProgress();
+      renderDaySelector();
+      renderDayContent();
+      showToast(stop.checked ? 'เช็กอินสำเร็จ! 🎉' : 'ยกเลิกเช็กอินแล้ว');
+    }
+
+    function rateStop(stopId, star) {
+      const dayData = getCurrentDay();
+      const stop = dayData.stops.find(s => s.id === stopId);
+      if (!stop) return;
+      stop.rating = star;
+      saveState();
+      renderTimeline(dayData);
+      showToast(`ให้คะแนน ${star} ดาวแล้ว`);
+    }
+
+    // =========================================================================
+    // 9. EDIT DAY HEADER MODAL & CITY PRESETS
+    // =========================================================================
+    function openEditDayModal() {
+      const dayData = getCurrentDay();
+      document.getElementById('day-modal-title').textContent = `แก้ไขข้อมูล Day ${dayData.day}`;
+      document.getElementById('day-edit-title').value = dayData.title || '';
+      document.getElementById('day-edit-date').value = dayData.dateLabel || '';
+      document.getElementById('day-edit-short').value = dayData.shortCity || '';
+      document.getElementById('day-edit-cityname').value = dayData.cityName || '';
+      document.getElementById('day-edit-lat').value = dayData.coords[0];
+      document.getElementById('day-edit-lng').value = dayData.coords[1];
+
+      // Render preset city buttons
+      document.getElementById('city-preset-chips').innerHTML = CITY_PRESETS.map((c, idx) => `
+        <button type="button" onclick="applyCityPreset(${idx})"
+          class="text-[11px] font-medium bg-snowSoft hover:bg-sky-100 text-navyJp border border-sky-200 px-2.5 py-1 rounded-xl transition active:scale-95">
+          📍 ${c.short}
+        </button>
+      `).join('');
+
+      openModal('day-modal');
+    }
+
+    function applyCityPreset(idx) {
+      const c = CITY_PRESETS[idx];
+      if (!c) return;
+      document.getElementById('day-edit-short').value = c.short;
+      document.getElementById('day-edit-cityname').value = c.full;
+      document.getElementById('day-edit-lat').value = c.lat;
+      document.getElementById('day-edit-lng').value = c.lng;
+      showToast(`เลือกพิกัดเมือง ${c.short} แล้ว`);
+    }
+
+    function saveDayForm(e) {
+      e.preventDefault();
+      const dayData = getCurrentDay();
+      dayData.title = document.getElementById('day-edit-title').value.trim();
+      dayData.dateLabel = document.getElementById('day-edit-date').value.trim() || `วันที่ ${dayData.day}`;
+      dayData.shortCity = document.getElementById('day-edit-short').value.trim();
+      dayData.cityName = document.getElementById('day-edit-cityname').value.trim();
+      const lat = parseFloat(document.getElementById('day-edit-lat').value);
+      const lng = parseFloat(document.getElementById('day-edit-lng').value);
+      if (!isNaN(lat) && !isNaN(lng)) {
+        dayData.coords = [lat, lng];
+      }
+
+      saveState();
+      closeModal('day-modal');
+      renderDaySelector();
+      renderDayContent();
+      showToast(`บันทึกข้อมูล Day ${dayData.day} เรียบร้อย`);
+    }
+
+    // =========================================================================
+    // 10. TAB 2: HOTELS HUB (FULL CRUD)
+    // =========================================================================
+    function renderHotels() {
+      const container = document.getElementById('hotels-list');
+      if (appState.hotels.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-300 text-center space-y-2">
+            <div class="text-2xl">🏨</div>
+            <div class="text-sm font-bold text-navyJp">ยังไม่มีรายการที่พัก</div>
+            <p class="text-xs text-slate-500">กดปุ่ม "+ เพิ่มที่พัก" ด้านบนเพื่อบันทึกโรงแรมของคุณ</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.hotels.map(h => {
+        const navUrl = buildHotelMapsUrl(h);
+        const starsHtml = [1, 2, 3, 4, 5].map(star => `
+          <button onclick="rateHotel('${h.id}', ${star})" class="p-0.5 transition active:scale-125">
+            <i data-lucide="star" class="w-4 h-4 ${star <= (h.rating || 0) ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}"></i>
+          </button>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full border border-indigo-100">${escapeHtml(h.night)}</span>
+                  ${h.city ? `<span class="text-[10px] font-medium text-slate-500">📍 ${escapeHtml(h.city)}</span>` : ''}
+                </div>
+                <h3 class="text-sm font-bold text-navyJp mt-1">${escapeHtml(h.name)}</h3>
+              </div>
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button onclick="openHotelModal('${h.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-snowBlue hover:bg-sky-50 transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="confirmDeleteHotel('${h.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-sakuraRed hover:bg-rose-50 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <div>
+                <span class="text-slate-400 block">Check-in / Out</span>
+                <span class="font-bold text-navyJp">${escapeHtml(h.checkin || '15:00')} / ${escapeHtml(h.checkout || '11:00')} น.</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Booking Ref</span>
+                <span class="font-mono font-bold text-indigo-700">${escapeHtml(h.ref || '-')}</span>
+              </div>
+              <div class="col-span-2 pt-1 border-t border-slate-200/70">
+                <span class="text-slate-400">ที่จอดรถ: </span>
+                <span class="font-medium text-slate-700">${escapeHtml(h.parking || '-')}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              ${h.mapcode ? `
+                <button onclick="copyTextToClipboard('${escapeHtml(h.mapcode)}', 'คัดลอก Mapcode โรงแรมแล้ว')"
+                  class="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-navyJp py-2 px-2.5 rounded-xl transition active:scale-95">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span class="font-mono truncate">${escapeHtml(h.mapcode)}</span>
+                </button>
+              ` : ''}
+              <a href="${navUrl}" target="_blank" rel="noopener"
+                 class="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold bg-snowBlue hover:bg-sky-600 text-white py-2 px-3 rounded-xl shadow-sm transition active:scale-95">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                นำทางไปโรงแรม
+              </a>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500">คะแนนโรงแรมนี้:</span>
+              <div class="flex items-center gap-0.5">${starsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openHotelModal(hotelId) {
+      const title = document.getElementById('hotel-modal-title');
+      document.getElementById('hotel-edit-id').value = hotelId || '';
+      if (hotelId) {
+        const h = appState.hotels.find(item => item.id === hotelId);
+        if (!h) return;
+        title.textContent = 'แก้ไขข้อมูลที่พัก';
+        document.getElementById('hotel-name').value = h.name || '';
+        document.getElementById('hotel-night').value = h.night || '';
+        document.getElementById('hotel-city').value = h.city || '';
+        document.getElementById('hotel-checkin').value = h.checkin || '15:00';
+        document.getElementById('hotel-checkout').value = h.checkout || '11:00';
+        document.getElementById('hotel-parking').value = h.parking || '';
+        document.getElementById('hotel-ref').value = h.ref || '';
+        document.getElementById('hotel-mapcode').value = h.mapcode || '';
+        document.getElementById('hotel-query').value = h.query || '';
+      } else {
+        title.textContent = 'เพิ่มที่พักใหม่';
+        document.getElementById('hotel-name').value = '';
+        document.getElementById('hotel-night').value = '';
+        document.getElementById('hotel-city').value = '';
+        document.getElementById('hotel-checkin').value = '15:00';
+        document.getElementById('hotel-checkout').value = '11:00';
+        document.getElementById('hotel-parking').value = '';
+        document.getElementById('hotel-ref').value = '';
+        document.getElementById('hotel-mapcode').value = '';
+        document.getElementById('hotel-query').value = '';
+      }
+      openModal('hotel-modal');
+    }
+
+    function saveHotelForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('hotel-edit-id').value;
+      const payload = {
+        name: document.getElementById('hotel-name').value.trim(),
+        night: document.getElementById('hotel-night').value.trim(),
+        city: document.getElementById('hotel-city').value.trim(),
+        checkin: document.getElementById('hotel-checkin').value.trim() || '15:00',
+        checkout: document.getElementById('hotel-checkout').value.trim() || '11:00',
+        parking: document.getElementById('hotel-parking').value.trim(),
+        ref: document.getElementById('hotel-ref').value.trim(),
+        mapcode: document.getElementById('hotel-mapcode').value.trim(),
+        query: document.getElementById('hotel-query').value.trim()
+      };
+
+      if (editId) {
+        const h = appState.hotels.find(item => item.id === editId);
+        if (h) Object.assign(h, payload);
+        showToast('อัปเดตข้อมูลที่พักเรียบร้อย');
+      } else {
+        appState.hotels.push({ id: uid('hotel'), ...payload, rating: 0 });
+        showToast('เพิ่มที่พักใหม่เรียบร้อย');
+      }
+
+      saveState();
+      closeModal('hotel-modal');
+      renderHotels();
+    }
+
+    function confirmDeleteHotel(hotelId) {
+      const h = appState.hotels.find(item => item.id === hotelId);
+      if (!h) return;
+      showConfirmDialog(
+        'ลบที่พักนี้ใช่ไหม?',
+        `ต้องการลบ "${h.name}" ออกจากรายการที่พักหรือไม่`,
+        () => {
+          appState.hotels = appState.hotels.filter(item => item.id !== hotelId);
+          saveState();
+          renderHotels();
+          showToast('ลบที่พักออกแล้ว');
+        }
+      );
+    }
+
+    function rateHotel(hotelId, star) {
+      const h = appState.hotels.find(item => item.id === hotelId);
+      if (!h) return;
+      h.rating = star;
+      saveState();
+      renderHotels();
+      showToast(`ให้คะแนนโรงแรม ${star} ดาวแล้ว`);
+    }
+
+    // =========================================================================
+    // 11. TAB 3: CUSTOMIZABLE CHECKLIST (ADD / CHECK / DELETE)
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('checkout-checklist');
+      if (appState.checklist.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">ยังไม่มีรายการเช็กลิสต์</p>`;
+        return;
+      }
+
+      container.innerHTML = appState.checklist.map(item => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${
+          item.checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200/70'
+        }">
+          <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
+              class="w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0" />
+            <span class="text-xs font-medium break-words ${item.checked ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(item.text)}</span>
+          </label>
+          <button onclick="deleteChecklistItem('${item.id}')" class="p-1 rounded-lg text-slate-400 hover:text-sakuraRed hover:bg-rose-50 shrink-0 transition" title="ลบรายการ">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addChecklistItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-checklist-input');
+      const val = input.value.trim();
+      if (!val) return;
+      appState.checklist.push({ id: uid('chk'), text: val, checked: false });
+      input.value = '';
+      saveState();
+      renderChecklist();
+      showToast('เพิ่มรายการเช็กลิสต์แล้ว');
+    }
+
+    function toggleChecklistItem(id) {
+      const item = appState.checklist.find(c => c.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveState();
+      renderChecklist();
+    }
+
+    function deleteChecklistItem(id) {
+      appState.checklist = appState.checklist.filter(c => c.id !== id);
+      saveState();
+      renderChecklist();
+      showToast('ลบรายการออกแล้ว');
+    }
+
+    function uncheckAllChecklist() {
+      appState.checklist.forEach(c => c.checked = false);
+      saveState();
+      renderChecklist();
+      showToast('ล้างติ๊กถูกสำหรับวันใหม่แล้ว');
+    }
+
+    // =========================================================================
+    // 12. TAB 4: TEAM ROLES, SUMMARY & EXPORT / IMPORT JSON SYNC
+    // =========================================================================
+    function renderTeamAndSummary() {
+      // Roles grid
+      document.getElementById('team-roles-grid').innerHTML = TEAM_MEMBERS.map((m, idx) => {
+        const role = ROLES_META[appState.roleOrder[idx] ?? idx];
+        return `
+          <div class="rounded-2xl p-3 border ${m.border} ${m.lightBg} flex flex-col justify-between">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-8 h-8 rounded-full ${m.color} text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">
+                ${m.name.slice(0, 2)}
+              </div>
+              <div class="font-bold text-sm text-navyJp">${m.name}</div>
+            </div>
+            <div class="bg-white/95 rounded-xl p-2 border border-white shadow-xs">
+              <div class="flex items-center gap-1 text-xs font-bold ${m.text}">
+                <i data-lucide="${role.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">${role.title}</span>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">${role.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Top Rated Places
+      const ratedStops = [];
+      appState.days.forEach(d => {
+        d.stops.forEach(s => {
+          if (s.rating > 0) ratedStops.push({ title: s.title, day: d.day, rating: s.rating, category: s.category });
+        });
+      });
+      ratedStops.sort((a, b) => b.rating - a.rating);
+
+      const topPlacesEl = document.getElementById('top-places-list');
+      topPlacesEl.innerHTML = ratedStops.length === 0
+        ? `<p class="text-xs text-slate-400 text-center py-2">ยังไม่มีการให้คะแนน ลองกดดาวในแท็บ "แผนเที่ยว"</p>`
+        : ratedStops.slice(0, 5).map((item, i) => {
+            const cat = CATEGORIES[item.category] || CATEGORIES.sightseeing;
+            return `
+              <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                <div class="min-w-0 pr-2">
+                  <div class="text-xs font-bold text-navyJp truncate">${i + 1}. ${cat.emoji} ${escapeHtml(item.title)}</div>
+                  <div class="text-[10px] text-slate-500">Day ${item.day}</div>
+                </div>
+                <div class="flex items-center gap-0.5 text-amber-500 font-bold text-xs shrink-0">
+                  ${item.rating} <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      // Top Rated Hotels
+      const ratedHotels = appState.hotels.filter(h => h.rating > 0).sort((a, b) => b.rating - a.rating);
+      const topHotelsEl = document.getElementById('top-hotels-list');
+      topHotelsEl.innerHTML = ratedHotels.length === 0
+        ? `<p class="text-xs text-slate-400 text-center py-2">ยังไม่มีการโหวตโรงแรม ลองกดดาวในแท็บ "ที่พัก"</p>`
+        : ratedHotels.slice(0, 5).map((h, i) => `
+            <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+              <div class="min-w-0 pr-2">
+                <div class="text-xs font-bold text-navyJp truncate">${i + 1}. ${escapeHtml(h.name)}</div>
+                <div class="text-[10px] text-slate-500">${escapeHtml(h.night)} ${h.city ? '• ' + escapeHtml(h.city) : ''}</div>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-500 font-bold text-xs shrink-0">
+                ${h.rating} <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              </div>
+            </div>
+          `).join('');
+
+      lucide.createIcons();
+    }
+
+    function rotateRoles() {
+      const last = appState.roleOrder.pop();
+      appState.roleOrder.unshift(last);
+      saveState();
+      renderTeamAndSummary();
+      showToast('หมุนเวียนหน้าที่ประจำวันแล้ว!');
+    }
+
+    function shuffleRoles() {
+      const arr = [...appState.roleOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      appState.roleOrder = arr;
+      saveState();
+      renderTeamAndSummary();
+      showToast('สุ่มหน้าที่ใหม่ให้ทั้ง 4 คนแล้ว!');
+    }
+
+    // Export / Import JSON for LINE Group Sync
+    function exportPlanToClipboard() {
+      const jsonStr = JSON.stringify(appState);
+      copyTextToClipboard(jsonStr, 'คัดลอกโค้ดแผนเที่ยวแล้ว! นำไปวางส่งในกลุ่ม LINE ได้เลย');
+    }
+
+    function importPlanFromJson() {
+      const input = document.getElementById('import-json-input');
+      const raw = input.value.trim();
+      if (!raw) {
+        showToast('กรุณาวางโค้ด JSON ก่อนกดนำเข้า');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.days) || parsed.days.length !== 11 || !Array.isArray(parsed.hotels)) {
+          throw new Error('Invalid structure');
+        }
+        appState = parsed;
+        saveState();
+        input.value = '';
+        updateHeaderProgress();
+        renderDaySelector();
+        renderDayContent();
+        renderHotels();
+        renderChecklist();
+        renderTeamAndSummary();
+        showToast('นำเข้าแผนเที่ยวสำเร็จ! ข้อมูลอัปเดตตรงกันแล้ว 🎉');
+      } catch (e) {
+        showToast('โค้ด JSON ไม่ถูกต้อง กรุณาคัดลอกมาวางให้ครบทั้งหมด');
+      }
+    }
+
+    function openResetConfirmModal() {
+      showConfirmDialog(
+        'รีเซ็ตแผนกลับเป็นค่าเริ่มต้น?',
+        'ข้อมูลที่แก้ไขไว้ทั้งหมด (กิจกรรม, โรงแรม, เช็กลิสต์) จะถูกล้างและกลับเป็นแผนตัวอย่าง 11 วันเริ่มต้น',
+        () => {
+          appState = getDefaultData();
+          saveState();
+          updateHeaderProgress();
+          renderDaySelector();
+          renderDayContent();
+          renderHotels();
+          renderChecklist();
+          renderTeamAndSummary();
+          showToast('รีเซ็ตกลับเป็นแผนเริ่มต้นเรียบร้อย');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderProgress();
+      renderDaySelector();
+      renderDayContent();
+      switchTab(appState.activeTab || 'itinerary');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
