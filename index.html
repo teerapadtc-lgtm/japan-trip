@@ -2516,7 +2516,7 @@
           body: JSON.stringify({ image: shopImage.split(',')[1], mime: 'image/jpeg' })
         });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+        if (!r.ok) throw new Error((d.error || ('HTTP ' + r.status)) + (d.detail ? ' [Google: ' + d.detail + ']' : ''));
         status.textContent = '';
         const thumb = await shrinkImage(dataURLtoBlob(shopImage), 160, .7);
         const item = { ...d, at: Date.now(), thumb };
