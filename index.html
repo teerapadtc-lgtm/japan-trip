@@ -544,11 +544,18 @@
             <h2 class="text-sm font-bold text-navyJp flex items-center gap-1.5"><i data-lucide="scan-text" class="w-4 h-4 text-sakuraRed"></i> ถ่ายรูปสินค้า → แปลไทย + อธิบาย</h2>
             <p class="text-[11px] text-slate-500 mt-0.5">ถ่ายฉลาก/ป้ายราคา/เมนู ให้เห็นตัวหนังสือชัด ๆ แล้วกด "แปลเลย"</p>
           </div>
-          <label class="flex flex-col items-center justify-center gap-1 border-2 border-dashed border-rose-200 bg-sakuraSoft/60 rounded-2xl py-5 cursor-pointer active:scale-[.99] transition">
-            <i data-lucide="camera" class="w-7 h-7 text-sakuraRed"></i>
-            <span class="text-xs font-semibold text-sakuraRed">ถ่ายรูป / เลือกรูปสินค้า</span>
-            <input id="shop-file" type="file" accept="image/*" class="hidden" />
-          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex flex-col items-center justify-center gap-1 bg-sakuraRed text-white rounded-2xl py-5 cursor-pointer shadow-sm active:scale-[.98] transition">
+              <i data-lucide="camera" class="w-7 h-7"></i>
+              <span class="text-xs font-semibold">ถ่ายรูปเลย</span>
+              <input id="shop-cam" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <label class="flex flex-col items-center justify-center gap-1 border-2 border-dashed border-rose-200 bg-sakuraSoft/60 text-sakuraRed rounded-2xl py-5 cursor-pointer active:scale-[.98] transition">
+              <i data-lucide="image" class="w-7 h-7"></i>
+              <span class="text-xs font-semibold">เลือกจากคลังภาพ</span>
+              <input id="shop-file" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
           <img id="shop-preview" class="hidden w-full max-h-64 object-contain rounded-xl border border-slate-200 bg-slate-50" alt="รูปสินค้าที่เลือก" />
           <button id="shop-go" onclick="translateProduct()" disabled class="w-full flex items-center justify-center gap-2 bg-sakuraRed hover:bg-rose-700 disabled:opacity-40 text-white text-sm font-semibold py-3 rounded-xl shadow-sm active:scale-95 transition">
             <i data-lucide="languages" class="w-4 h-4"></i> แปลเลย
@@ -558,11 +565,11 @@
           <details id="shop-settings" class="text-[11px] bg-slate-50 rounded-xl border border-slate-200 p-3">
             <summary class="cursor-pointer font-semibold text-slate-600">ตั้งค่าเครื่องแปล (ทำครั้งเดียวต่อเครื่อง)</summary>
             <div class="space-y-2 mt-2">
-              <label class="block">URL ของ Cloudflare Worker
-                <input id="shop-url" type="url" placeholder="https://japan-trip-translator.xxx.workers.dev" class="w-full mt-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp" />
+              <label class="block">รหัสผ่านครอบครัว (ACCESS_CODE ที่ตั้งใน Netlify)
+                <input id="shop-code" type="password" placeholder="รหัสผ่านครอบครัว" class="w-full mt-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp" />
               </label>
-              <label class="block">รหัสผ่านครอบครัว (ACCESS_CODE)
-                <input id="shop-code" type="password" placeholder="รหัสที่ตั้งไว้ใน Worker" class="w-full mt-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp" />
+              <label class="block text-slate-400">ที่อยู่เครื่องแปล (เว้นว่างไว้ ถ้าเปิดแอปจากเว็บ Netlify)
+                <input id="shop-url" type="text" inputmode="url" placeholder="/api/translate" class="w-full mt-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-navyJp" />
               </label>
               <button onclick="saveShopSettings()" class="bg-navyJp text-white text-xs font-semibold px-3.5 py-2 rounded-xl active:scale-95">บันทึกการตั้งค่า</button>
               <p class="text-slate-400">เก็บไว้ในเครื่องนี้เท่านั้น ไม่รวมในโค้ดแผนที่แชร์ใน LINE</p>
@@ -2458,7 +2465,7 @@
     function shopSettings() { try { return JSON.parse(localStorage.getItem(SHOP_KEY)) || {}; } catch (e) { return {}; } }
     function saveShopSettings() {
       const url = document.getElementById('shop-url').value.trim().replace(/\/+$/, '');
-      if (url && !/^https:\/\//.test(url)) { showToast('URL ต้องขึ้นต้นด้วย https://'); return; }
+      if (url && !/^(https:\/\/|\/)/.test(url)) { showToast('ที่อยู่ต้องขึ้นต้นด้วย https:// หรือ /'); return; }
       lsSet(SHOP_KEY, { url, code: document.getElementById('shop-code').value });
       document.getElementById('shop-settings').open = false;
       showToast('บันทึกการตั้งค่าเครื่องแปลแล้ว');
@@ -2467,7 +2474,7 @@
       const st = shopSettings();
       document.getElementById('shop-url').value = st.url || '';
       document.getElementById('shop-code').value = st.code || '';
-      if (!st.url) document.getElementById('shop-settings').open = true;
+      if (!st.code) document.getElementById('shop-settings').open = true;
       loadFxRate(false);
       renderShopHistory();
     }
@@ -2484,25 +2491,26 @@
         img.src = url;
       });
     }
-    document.getElementById('shop-file').addEventListener('change', async e => {
+    async function onShopPick(e) {
       const f = e.target.files && e.target.files[0];
+      e.target.value = '';
       if (!f) return;
       try {
-        shopImage = await shrinkImage(f, 1400, .85);
+        shopImage = await shrinkImage(f, 1280, .82);
         const pv = document.getElementById('shop-preview');
         pv.src = shopImage; pv.classList.remove('hidden');
         document.getElementById('shop-go').disabled = false;
         document.getElementById('shop-status').textContent = '';
         document.getElementById('shop-result').innerHTML = '';
       } catch (err) { showToast('เปิดรูปนี้ไม่ได้ ลองรูปอื่น'); }
-    });
+    }
+    ['shop-file', 'shop-cam'].forEach(id => document.getElementById(id).addEventListener('change', onShopPick));
     async function translateProduct() {
       const st = shopSettings(), status = document.getElementById('shop-status'), btn = document.getElementById('shop-go');
       if (!shopImage) return;
-      if (!st.url) { document.getElementById('shop-settings').open = true; showToast('ใส่ URL ของ Worker ก่อนนะ'); return; }
       btn.disabled = true; status.textContent = 'กำลังอ่านฉลากและแปล... (ประมาณ 5–15 วินาที)';
       try {
-        const r = await fetch(st.url, {
+        const r = await fetch(st.url || '/api/translate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Access-Code': st.code || '' },
           body: JSON.stringify({ image: shopImage.split(',')[1], mime: 'image/jpeg' })
@@ -2516,7 +2524,7 @@
         const hist = getShopHistory(); hist.unshift(item); lsSet(HIST_KEY, hist.slice(0, 15));
         renderShopHistory();
       } catch (err) {
-        status.textContent = 'แปลไม่สำเร็จ: ' + (err.message || err) + ' · เช็กสัญญาณเน็ต, URL และรหัสผ่านในการตั้งค่า';
+        status.textContent = 'แปลไม่สำเร็จ: ' + (err.message || err) + ' · เช็กสัญญาณเน็ต และรหัสผ่านในการตั้งค่า (ต้องเปิดแอปจากเว็บ Netlify)';
       } finally { btn.disabled = false; }
     }
     function dataURLtoBlob(u) { const [h, b] = u.split(','); const bin = atob(b), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: h.match(/:(.*?);/)[1] }); }
