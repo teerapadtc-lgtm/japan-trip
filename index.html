@@ -114,12 +114,71 @@
       font-family: 'Prompt', sans-serif;
     }
     .leaflet-popup-content { margin: 12px 14px; }
+
+    /* ===== Day themes ===== */
+    .app-shell { transition: background .4s ease; }
+    #day-hero { transition: background .4s ease; }
+    #day-hero .hero-emoji { position:absolute; right:-6px; bottom:-14px; font-size:88px; opacity:.18; pointer-events:none; line-height:1; }
+    html[data-daytheme="snow"] .app-shell { background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px) 0 0/70px 70px,
+        radial-gradient(circle at 62% 64%, rgba(255,255,255,.85) 0 1.5px, transparent 2.5px) 0 0/90px 90px,
+        linear-gradient(180deg,#dbeafe 0%,#eff6ff 35%,#f8fafc 100%); }
+    html[data-daytheme="snow"] #day-hero { background: linear-gradient(135deg,#075985,#0ea5e9 60%,#7dd3fc) !important; }
+    html[data-daytheme="sight"] .app-shell { background:
+        radial-gradient(circle at 20% 30%, rgba(244,114,182,.22) 0 4px, transparent 5px) 0 0/110px 110px,
+        linear-gradient(180deg,#fff1f2 0%,#fdf4ff 40%,#f8fafc 100%); }
+    html[data-daytheme="sight"] #day-hero { background: linear-gradient(135deg,#162447,#1f3a5f 55%,#be185d) !important; }
+    html[data-daytheme="rest"] .app-shell { background:
+        radial-gradient(circle at 30% 40%, rgba(45,212,191,.16) 0 18px, transparent 19px) 0 0/140px 140px,
+        linear-gradient(180deg,#ecfdf5 0%,#f0fdfa 40%,#f8fafc 100%); }
+    html[data-daytheme="rest"] #day-hero { background: linear-gradient(135deg,#134e4a,#0f766e 55%,#2dd4bf) !important; }
+    html[data-daytheme="strawberry"] .app-shell { background:
+        radial-gradient(circle at 25% 25%, rgba(225,29,72,.18) 0 5px, transparent 6px) 0 0/80px 80px,
+        radial-gradient(circle at 70% 70%, rgba(22,163,74,.14) 0 3px, transparent 4px) 0 0/80px 80px,
+        linear-gradient(180deg,#ffe4e6 0%,#fff1f2 40%,#f8fafc 100%); }
+    html[data-daytheme="strawberry"] #day-hero { background: linear-gradient(135deg,#9f1239,#e11d48 55%,#fb7185) !important; }
+    html[data-daytheme="travel"] .app-shell { background:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.9) 0 22px, transparent 23px) 0 0/160px 120px,
+        linear-gradient(180deg,#e0f2fe 0%,#fef3c7 55%,#f8fafc 100%); }
+    html[data-daytheme="travel"] #day-hero { background: linear-gradient(135deg,#1e3a8a,#2563eb 55%,#f59e0b) !important; }
+
+    /* ===== Night mode ===== */
+    html.dark { color-scheme: dark; }
+    html.dark body { background:#020617; }
+    html.dark .app-shell { background:#0b1220 !important; }
+    html.dark[data-daytheme="snow"] .app-shell { background: radial-gradient(circle at 12% 18%, rgba(186,230,253,.35) 0 1.5px, transparent 2.5px) 0 0/70px 70px, linear-gradient(180deg,#0b1a2e,#0b1220) !important; }
+    html.dark[data-daytheme="sight"] .app-shell { background: radial-gradient(circle at 20% 30%, rgba(244,114,182,.14) 0 4px, transparent 5px) 0 0/110px 110px, linear-gradient(180deg,#1a1024,#0b1220) !important; }
+    html.dark[data-daytheme="rest"] .app-shell { background: linear-gradient(180deg,#061f1d,#0b1220) !important; }
+    html.dark[data-daytheme="strawberry"] .app-shell { background: radial-gradient(circle at 25% 25%, rgba(244,63,94,.18) 0 4px, transparent 5px) 0 0/80px 80px, linear-gradient(180deg,#24101a,#0b1220) !important; }
+    html.dark[data-daytheme="travel"] .app-shell { background: linear-gradient(180deg,#0c1a36,#0b1220) !important; }
+    html.dark .bg-white, html.dark .bg-white\/95, html.dark .bg-washi { background-color:#111b2e !important; }
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/90, html.dark .bg-slate-100, html.dark .bg-slate-200 { background-color:#18243b !important; }
+    html.dark .bg-snowSoft, html.dark .bg-snowSoft\/90, html.dark .bg-sky-50, html.dark .bg-sky-100 { background-color:#0d2338 !important; }
+    html.dark .bg-rose-50, html.dark .bg-sakuraSoft, html.dark .bg-sakuraSoft\/50, html.dark .bg-sakuraSoft\/60, html.dark .bg-rose-100 { background-color:#2a1522 !important; }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/70, html.dark .bg-amber-50, html.dark .bg-indigo-50, html.dark .bg-indigo-50\/60, html.dark .bg-indigo-50\/70, html.dark .bg-orange-50, html.dark .bg-pink-50, html.dark .bg-teal-50, html.dark .bg-blue-50, html.dark .bg-violet-50, html.dark .bg-emerald-50\/20 { background-color:#172238 !important; }
+    html.dark .bg-navyJp { background-color:#2b4c7e !important; }
+    html.dark [class*="border-slate-"], html.dark [class*="border-sky-"], html.dark [class*="border-rose-"], html.dark [class*="border-indigo-"], html.dark [class*="border-amber-"], html.dark [class*="border-emerald-"], html.dark [class*="border-orange-"] { border-color:#26344d !important; }
+    html.dark .text-navyJp, html.dark .text-slate-800, html.dark .text-slate-700, html.dark .text-indigo-900, html.dark .text-rose-900, html.dark .text-orange-900, html.dark .text-amber-900, html.dark .text-emerald-900 { color:#e2e8f0 !important; }
+    html.dark .text-slate-600 { color:#cbd5e1 !important; }
+    html.dark .text-slate-500 { color:#94a3b8 !important; }
+    html.dark .text-slate-400 { color:#7c8aa0 !important; }
+    html.dark .text-indigo-700, html.dark .text-indigo-800, html.dark .text-indigo-600 { color:#a5b4fc !important; }
+    html.dark .text-sky-700 { color:#7dd3fc !important; }
+    html.dark .text-emerald-700, html.dark .text-matcha { color:#6ee7b7 !important; }
+    html.dark .text-rose-700 { color:#fda4af !important; }
+    html.dark input, html.dark textarea, html.dark select { color:#e2e8f0; }
+    html.dark input::placeholder, html.dark textarea::placeholder { color:#64748b; }
+    html.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
+    html.dark .leaflet-popup-content-wrapper, html.dark .leaflet-popup-tip { background:#111b2e; color:#e2e8f0; }
+    html.dark .leaflet-control-layers, html.dark .leaflet-bar a { background:#111b2e; color:#e2e8f0; border-color:#26344d; }
+    html.dark .modal-sheet { background:#111b2e !important; }
+    .route-map-full { height: 72vh !important; }
   </style>
 </head>
 <body class="antialiased text-slate-800">
 
   <!-- ================= MOBILE APP SHELL ================= -->
-  <div class="max-w-md mx-auto min-h-screen bg-washi shadow-2xl relative flex flex-col pb-24 overflow-x-hidden">
+  <div class="app-shell max-w-md mx-auto min-h-screen bg-washi shadow-2xl relative flex flex-col pb-24 overflow-x-hidden">
 
     <!-- ================= STICKY HEADER & PROGRESS ================= -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pt-3.5 pb-3 rounded-b-2xl shadow-sm">
@@ -127,11 +186,12 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <img src="icons/icon-192.png" alt="โลโก้ทริป" class="w-10 h-10 rounded-2xl object-cover ring-2 ring-sakuraRed/70 shadow-sm shrink-0" />
-            <h1 class="text-base font-display font-bold text-navyJp tracking-tight truncate">Japan 11-Day Navigator</h1>
+            <h1 class="text-base font-display font-bold text-navyJp tracking-tight truncate">Japan Trip 5–16 มี.ค.</h1>
           </div>
-          <p class="text-[11px] text-slate-500 mt-0.5 truncate">Smart Trip Guide • แก้ไขแผนได้เอง & แชร์ใน LINE</p>
+          <button id="sync-pill" onclick="switchTab('team')" class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 max-w-full truncate"><i data-lucide="cloud" class="w-3 h-3 shrink-0"></i><span id="sync-text" class="truncate">ซิงก์แผน: ยังไม่ได้ตั้งค่า</span></button>
         </div>
 
+        <button id="night-btn" onclick="cycleNightMode()" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 text-navyJp flex items-center justify-center active:scale-95 transition" aria-label="โหมดกลางวัน/กลางคืน" title="โหมดกลางวัน/กลางคืน"><i data-lucide="moon" class="w-4 h-4"></i></button>
         <!-- 4 Team Members Avatars -->
         <div class="flex -space-x-1.5 shrink-0" title="ต้อง, ทราย, ซานต้าร์, ตังค์">
           <span class="w-7 h-7 rounded-full bg-navyJp text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white shadow-sm">ต้อง</span>
@@ -170,8 +230,9 @@
         </div>
 
         <!-- Day Header Card with Edit Button -->
-        <div class="bg-gradient-to-br from-navyJp via-indigoJp to-slate-800 text-white rounded-2xl p-4 shadow-md relative overflow-hidden">
+        <div id="day-hero" class="bg-gradient-to-br from-navyJp via-indigoJp to-slate-800 text-white rounded-2xl p-4 shadow-md relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-snowBlue/15 blur-lg"></div>
+          <span id="hero-emoji" class="hero-emoji" aria-hidden="true"></span>
           <div class="flex items-start justify-between gap-2 relative z-10">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -179,6 +240,7 @@
                 <span id="day-date-badge" class="inline-block text-[11px] font-medium bg-white/15 text-sky-100 px-2.5 py-0.5 rounded-full">วันที่ 1</span>
               </div>
               <h2 id="day-title" class="text-lg font-display font-bold leading-snug">...</h2>
+              <span id="day-theme-chip" class="inline-block mt-1 text-[10px] font-semibold bg-white/20 px-2 py-0.5 rounded-full"></span>
               <p id="day-city-label" class="text-xs text-sky-200 mt-1 flex items-center gap-1">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>...</span>
@@ -473,7 +535,7 @@
       <section id="tab-route" class="tab-panel hidden space-y-4">
         <div class="bg-gradient-to-br from-navyJp via-indigoJp to-slate-800 text-white rounded-2xl p-4 shadow-md">
           <span class="inline-block text-[10px] font-semibold bg-sakuraRed px-2 py-0.5 rounded-full">Route Infographic</span>
-          <h2 class="text-lg font-display font-bold mt-1">สรุปเส้นทาง 11 วัน</h2>
+          <h2 id="route-title" class="text-lg font-display font-bold mt-1">สรุปเส้นทาง</h2>
           <p id="route-sub" class="text-xs text-sky-200 mt-0.5"></p>
           <div id="route-stats" class="grid grid-cols-3 gap-2 mt-3"></div>
         </div>
@@ -483,12 +545,20 @@
             <h3 class="text-sm font-bold text-navyJp flex items-center gap-1.5"><i data-lucide="route" class="w-4 h-4 text-sakuraRed"></i> เส้นทางเมืองต่อเมือง</h3>
             <span class="text-[10px] text-slate-400">ตามพิกัดเมืองของแต่ละวัน</span>
           </div>
-          <div id="route-svg-box" class="w-full rounded-xl bg-gradient-to-b from-snowSoft to-white border border-slate-100 overflow-hidden" style="height:280px"></div>
+          <div class="relative">
+            <div id="route-map" class="w-full rounded-xl border border-slate-200 overflow-hidden z-10" style="height:360px"></div>
+            <div class="absolute left-2 flex gap-1.5" style="bottom:22px;z-index:500">
+              <button onclick="fitRouteMap()" class="text-[11px] font-semibold bg-white/95 text-navyJp px-2.5 py-1.5 rounded-xl shadow border border-slate-200 active:scale-95">พอดีทั้งทริป</button>
+              <button onclick="toggleRouteFull()" class="text-[11px] font-semibold bg-white/95 text-navyJp px-2.5 py-1.5 rounded-xl shadow border border-slate-200 active:scale-95">ขยาย/ย่อแผนที่</button>
+            </div>
+          </div>
+          <p class="text-[10.5px] text-slate-500 mt-1.5 px-1">ใช้ 2 นิ้วซูม · แตะหมุดเมืองเพื่อดูวันและเปิดแผน · มุมขวาบนเลือกแสดง "จุดแวะทั้งหมด"</p>
           <div id="route-legend" class="grid grid-cols-2 gap-1.5 mt-2"></div>
           <div class="flex flex-wrap gap-2 mt-2 px-1 text-[10px] text-slate-500">
             <span class="inline-flex items-center gap-1"><span class="w-4 h-1 rounded bg-indigo-600 inline-block"></span>ขับรถ</span>
             <span class="inline-flex items-center gap-1"><span class="w-4 h-1 rounded bg-blue-500 inline-block" style="background:repeating-linear-gradient(90deg,#3B82F6 0 4px,transparent 4px 7px)"></span>รถไฟ/บัส</span>
             <span class="inline-flex items-center gap-1"><span class="w-4 h-1 rounded bg-slate-400 inline-block"></span>เดิน/อื่น ๆ</span>
+            <span class="inline-flex items-center gap-1"><span class="w-4 h-1 rounded inline-block" style="background:repeating-linear-gradient(90deg,#f59e0b 0 3px,transparent 3px 7px)"></span>บิน</span>
           </div>
         </div>
 
@@ -617,18 +687,38 @@
           <div id="team-roles-grid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- Export / Import JSON Sync Card (For LINE Group) -->
+        <!-- Cloud Sync Card -->
         <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm space-y-3">
           <div class="flex items-start gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-snowSoft text-snowBlue flex items-center justify-center shrink-0">
-              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <i data-lucide="cloud" class="w-4 h-4"></i>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-navyJp">แชร์ & ซิงค์แผนเที่ยวผ่านกลุ่ม LINE</h3>
-              <p class="text-[11px] text-slate-500 leading-relaxed">เมื่อแก้ไขแผนเสร็จ กดคัดลอกโค้ดส่งให้เพื่อนในกลุ่ม LINE เพื่อวางนำเข้าให้ข้อมูลตรงกันทั้ง 4 เครื่อง</p>
+              <h3 class="text-sm font-bold text-navyJp">ซิงก์แผนอัตโนมัติ ทั้ง 4 เครื่อง</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">แก้แผนเครื่องไหน อีก 3 เครื่องได้แผนเดียวกันเองเมื่อเปิดแอป ไม่ต้องคัดลอกโค้ดส่ง LINE แล้ว (ต้องเปิดแอปจากเว็บ Netlify)</p>
             </div>
           </div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block text-[11px] font-semibold text-slate-600">ฉันคือ
+              <select id="sync-who" class="w-full mt-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none">
+                <option value="">เลือกชื่อ</option><option>ต้อง</option><option>ทราย</option><option>ซานต้าร์</option><option>ตังค์</option>
+              </select>
+            </label>
+            <label class="block text-[11px] font-semibold text-slate-600">รหัสผ่านครอบครัว
+              <input id="sync-code" type="password" placeholder="ACCESS_CODE" class="w-full mt-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none" />
+            </label>
+          </div>
+          <div id="sync-detail" class="text-[11px] bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-slate-600">—</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="saveSyncSettings();syncNow()" class="flex items-center justify-center gap-1.5 bg-navyJp text-white text-xs font-semibold py-2.5 rounded-xl shadow-sm active:scale-95 transition"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> ซิงก์ตอนนี้</button>
+            <button onclick="saveSyncSettings();pullPlan(true)" class="flex items-center justify-center gap-1.5 bg-snowBlue text-white text-xs font-semibold py-2.5 rounded-xl shadow-sm active:scale-95 transition"><i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> ดึงแผนล่าสุด</button>
+          </div>
+        </div>
 
+        <!-- Backup: JSON (old way) -->
+        <details class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <summary class="text-xs font-bold text-navyJp cursor-pointer">สำรองข้อมูลด้วยโค้ด JSON (วิธีเดิม · ใช้เมื่อซิงก์ไม่ได้)</summary>
+          <div class="space-y-3 mt-3">
           <button onclick="exportPlanToClipboard()" class="w-full flex items-center justify-center gap-2 bg-navyJp hover:bg-indigoJp text-white text-xs font-semibold py-2.5 px-4 rounded-xl shadow-sm active:scale-95 transition">
             <i data-lucide="copy" class="w-4 h-4"></i>
             คัดลอกโค้ดแผนเที่ยว (JSON) ส่งเข้า LINE
@@ -649,7 +739,8 @@
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
 
         <!-- Top Rated Places -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
@@ -747,6 +838,7 @@
               <option value="hotel">🏨 โรงแรม / ที่พัก (Hotel)</option>
               <option value="sightseeing">⛩️ ท่องเที่ยว / ช้อปปิ้ง (Sightseeing)</option>
               <option value="airport">✈️ สนามบิน / เที่ยวบิน (Airport)</option>
+              <option value="home">🏠 บ้าน / เตรียมตัว (Home)</option>
             </select>
           </div>
 
@@ -841,6 +933,18 @@
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อเมืองสั้น (บนแท็บ)</label>
               <input id="day-edit-short" type="text" required placeholder="เช่น โตเกียว, ยูซาวะ" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white" />
             </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ธีม / พื้นหลังของวันนี้</label>
+            <select id="day-edit-theme" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-navyJp focus:bg-white">
+              <option value="">อัตโนมัติ (ดูจากกิจกรรมของวัน)</option>
+              <option value="snow">❄️ วันหิมะ</option>
+              <option value="sight">⛩️ วันท่องเที่ยว</option>
+              <option value="rest">♨️ วันพักผ่อน</option>
+              <option value="strawberry">🍓 วันเก็บสตรอว์เบอร์รี</option>
+              <option value="travel">✈️ วันเดินทาง</option>
+            </select>
           </div>
 
           <!-- Popular Japanese Cities Quick Presets -->
@@ -952,6 +1056,21 @@
       </div>
     </div>
 
+    <!-- SYNC CONFLICT MODAL -->
+    <div id="sync-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+      <div class="modal-sheet bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-snowBlue flex items-center justify-center mx-auto"><i data-lucide="git-merge" class="w-6 h-6"></i></div>
+        <div>
+          <h3 class="text-base font-display font-bold text-navyJp">แผนมีการแก้ไขจากอีกเครื่อง</h3>
+          <p id="sync-modal-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">…</p>
+        </div>
+        <div class="grid gap-2">
+          <button id="sync-use-remote" class="py-2.5 rounded-xl bg-snowBlue text-white text-xs font-semibold shadow-sm">ใช้แผนล่าสุดของครอบครัว (แนะนำ)</button>
+          <button id="sync-use-mine" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">ใช้แผนในเครื่องนี้ แล้วส่งทับให้ทุกคน</button>
+        </div>
+      </div>
+    </div>
+
     <!-- =================================================================== -->
     <!-- MODAL 4: CUSTOM CONFIRMATION DIALOG (NO alert/confirm)              -->
     <!-- =================================================================== -->
@@ -990,7 +1109,8 @@
       food:       { emoji: '🍜', label: 'อาหาร/คาเฟ่',       cls: 'bg-orange-50 text-orange-700 border-orange-200', pinColor: '#EA580C' },
       hotel:      { emoji: '🏨', label: 'โรงแรม',            cls: 'bg-violet-50 text-violet-700 border-violet-200', pinColor: '#6D28D9' },
       sightseeing:{ emoji: '⛩️', label: 'ท่องเที่ยว/ช้อป',    cls: 'bg-rose-50 text-rose-700 border-rose-200',       pinColor: '#E11D48' },
-      airport:    { emoji: '✈️', label: 'สนามบิน',           cls: 'bg-slate-100 text-slate-700 border-slate-300',   pinColor: '#334155' }
+      airport:    { emoji: '✈️', label: 'สนามบิน',           cls: 'bg-slate-100 text-slate-700 border-slate-300',   pinColor: '#334155' },
+      home:       { emoji: '🏠', label: 'บ้าน/เตรียมตัว',     cls: 'bg-teal-50 text-teal-700 border-teal-200',       pinColor: '#0F766E' }
     };
 
     const TRAVEL_MODE_LABELS = {
@@ -1008,7 +1128,11 @@
       { short: 'โอซาก้า',     full: 'โอซาก้า (Osaka)',             lat: 34.6937, lng: 135.5023 },
       { short: 'ฟุกุโอกะ',    full: 'ฟุกุโอกะ (Fukuoka)',          lat: 33.5902, lng: 130.4017 },
       { short: 'คุมาโมโตะ',   full: 'คุมาโมโตะ (Kumamoto)',        lat: 32.8032, lng: 130.7079 },
-      { short: 'ซัปโปโร',     full: 'ซัปโปโร (Sapporo)',           lat: 43.0618, lng: 141.3545 }
+      { short: 'ซัปโปโร',     full: 'ซัปโปโร (Sapporo)',           lat: 43.0618, lng: 141.3545 },
+      { short: 'ชิโตเสะ',     full: 'นิวชิโตเสะ (New Chitose)',    lat: 42.7875, lng: 141.6810 },
+      { short: 'บิเอะ',       full: 'บิเอะ (Biei)',                lat: 43.5880, lng: 142.4670 },
+      { short: 'โอตารุ',      full: 'โอตารุ (Otaru)',              lat: 43.1907, lng: 140.9947 },
+      { short: 'กรุงเทพฯ',    full: 'กรุงเทพฯ / สุวรรณภูมิ (BKK)', lat: 13.6900, lng: 100.7501 }
     ];
 
     const TEAM_MEMBERS = [
@@ -1028,151 +1152,10 @@
     // =========================================================================
     // 2. PRE-POPULATED DEMO 11-DAY DATA (ALL REQUESTED ACTIVITIES INCLUDED!)
     // =========================================================================
+    // Latest family plan (6–16 Mar 2027) — Day 0 (5 Mar) is added by ensureDepartureDay()
+    const DEFAULT_PLAN = {"selectedDay": 1, "activeTab": "itinerary", "roleOrder": [0, 1, 2, 3], "days": [{"day": 1, "dateLabel": "6 มี.ค.", "shortCity": "บิเอะ", "cityName": "บิเอะ (Biei)", "title": "New Chitose → รับรถ ORIX 🚗 → Lawson → CHILL VILLAGE", "coords": [43.5883, 142.467], "fallbackWeather": {"temp": -4, "min": -8, "max": 1, "rain": 50, "wind": 12, "code": 73}, "stops": [{"id": "d1-1", "time": "08:20", "title": "TG670 ถึง New Chitose (CTS) อาคารระหว่างประเทศ", "category": "airport", "travelMode": "transit", "query": "New Chitose Airport International Terminal", "lat": 42.7752, "lng": 141.6923, "mapcode": "", "duration": "", "note": "บิน 6 ชม. 25 นาที จาก BKK 23:55 · ผ่าน ตม. รับกระเป๋า · ปรับนาฬิกา +2 ชม.", "checked": false, "rating": 0}, {"id": "d1-2", "time": "09:30", "title": "รับรถ ORIX Step Wagon 4WD", "category": "car", "travelMode": "transit", "query": "ORIX Rent a Car New Chitose Airport", "lat": 42.7752, "lng": 141.6923, "mapcode": "", "duration": "รถรับส่งจากสนามบิน", "note": "⚠️ เวลาประมาณ ปรับได้ · ยาง Studless · ตรวจรอยรอบคัน การ์ด ETC", "checked": false, "rating": 0}, {"id": "d1-3", "time": "11:30", "title": "ออกเดินทางไป Biei", "category": "car", "travelMode": "driving", "query": "Biei", "lat": 43.5883, "lng": 142.467, "mapcode": "", "duration": "ขับรถ ~3–3.5 ชม.", "note": "เผื่อเวลาถ้าหิมะตก ถนนลื่น", "checked": false, "rating": 0}, {"id": "d1-4", "time": "14:30", "title": "แวะ Lawson Biei Omachi 2-chome", "category": "food", "travelMode": "driving", "query": "Lawson Biei Omachi 2-chome", "lat": 43.5905, "lng": 142.468, "mapcode": "", "duration": "20–30 นาที", "note": "ซื้ออาหารเช้าวันที่ 7, น้ำ นม กาแฟ ขนม, อาหารมื้อเย็น · มีที่จอดรถ", "checked": false, "rating": 0}, {"id": "d1-5", "time": "15:00", "title": "เช็กอิน CHILL VILLAGE", "category": "hotel", "travelMode": "driving", "query": "CHILL VILLAGE Biei", "lat": 43.5883, "lng": 142.467, "mapcode": "", "duration": "", "note": "จัดกระเป๋า พักผ่อน เล่นหิมะรอบที่พักตามเงื่อนไขของเจ้าของ", "checked": false, "rating": 0}]}, {"day": 2, "dateLabel": "7 มี.ค.", "shortCity": "บิเอะ", "cityName": "บิเอะ (Biei)", "title": "เที่ยวบิเอะ: ศาลเจ้า → ต้นคริสต์มาส → บ่อน้ำสีฟ้า ❄️", "coords": [43.5883, 142.467], "fallbackWeather": {"temp": -4, "min": -8, "max": 1, "rain": 50, "wind": 12, "code": 73}, "stops": [{"id": "d2-1", "time": "09:00", "title": "ศาลเจ้าบิเอะ (Biei Shrine)", "category": "sightseeing", "travelMode": "driving", "query": "Biei Shrine", "lat": 43.5895, "lng": 142.4705, "mapcode": "", "duration": "ชม 30–40 นาที", "note": "⚠️ เวลาประมาณ ปรับได้ · ที่จอดรถฟรีราว 30 คัน", "checked": false, "rating": 0}, {"id": "d2-2", "time": "10:00", "title": "ต้นคริสต์มาสแห่งบิเอะ (Christmas Tree of Biei)", "category": "snow", "travelMode": "driving", "query": "Christmas Tree of Biei", "lat": 43.58, "lng": 142.414, "mapcode": "", "duration": "ขับไปแถวสถานี JR Biei 5–10 นาที", "note": "⚠️ เวลาประมาณ ปรับได้ · จอดในจุดที่อนุญาตในเมือง แล้วนั่งรถรับส่งไปชมต้นไม้ · เช็กตารางรถรับส่งวันที่ 7 มี.ค. อีกครั้ง", "checked": false, "rating": 0}, {"id": "d2-3", "time": "11:30", "title": "มื้อกลางวัน Daimaru หรือ Cafe Junpei", "category": "food", "travelMode": "driving", "query": "Family Restaurant Daimaru Biei", "lat": 43.588, "lng": 142.468, "mapcode": "", "duration": "", "note": "⚠️ เวลาประมาณ ปรับได้ · เลือกร้านเดียว: Daimaru อาหารร้อน ๆ / Junpei ข้าวหน้ากุ้งทอด", "checked": false, "rating": 0}, {"id": "d2-4", "time": "13:00", "title": "บ่อน้ำสีฟ้า (Shirogane Blue Pond)", "category": "sightseeing", "travelMode": "driving", "query": "Shirogane Blue Pond", "lat": 43.4937, "lng": 142.6142, "mapcode": "", "duration": "ขับรถ ~20–30 นาที", "note": "⚠️ เวลาประมาณ ปรับได้ · เดินชม 30–40 นาที มีลานจอดรถ", "checked": false, "rating": 0}, {"id": "d2-5", "time": "14:00", "title": "น้ำตกชิราฮิเงะ (Shirahige Waterfall)", "category": "snow", "travelMode": "driving", "query": "Shirahige Waterfall", "lat": 43.479, "lng": 142.6372, "mapcode": "", "duration": "ขับรถ ~5–10 นาที", "note": "⚠️ เวลาประมาณ ปรับได้ · เดินจากที่จอดไม่ไกล ใช้เวลา 20–30 นาที", "checked": false, "rating": 0}, {"id": "d2-6", "time": "15:00", "title": "กลับ CHILL VILLAGE", "category": "hotel", "travelMode": "driving", "query": "CHILL VILLAGE Biei", "lat": 43.5883, "lng": 142.467, "mapcode": "", "duration": "", "note": "⚠️ เวลาประมาณ ปรับได้ · กลับก่อนมืด", "checked": false, "rating": 0}]}, {"day": 3, "dateLabel": "8 มี.ค.", "shortCity": "ซัปโปโร", "cityName": "ซัปโปโร (Sapporo)", "title": "บิเอะ → Iwamizawa SA → ซัปโปโร คืนรถเช่า 🚗", "coords": [43.0598, 141.3484], "fallbackWeather": {"temp": 1, "min": -3, "max": 4, "rain": 40, "wind": 12, "code": 71}, "stops": [{"id": "d3-1", "time": "09:00", "title": "เช็กเอาต์ CHILL VILLAGE", "category": "hotel", "travelMode": "driving", "query": "CHILL VILLAGE Biei", "lat": 43.5883, "lng": 142.467, "mapcode": "", "duration": "", "note": "", "checked": false, "rating": 0}, {"id": "d3-2", "time": "09:30", "title": "ออกเดินทางไปซัปโปโร", "category": "car", "travelMode": "driving", "query": "Sapporo", "lat": 43.0598, "lng": 141.3484, "mapcode": "", "duration": "", "note": "", "checked": false, "rating": 0}, {"id": "d3-3", "time": "11:30", "title": "พักรถ & มื้อกลางวัน Iwamizawa SA", "category": "food", "travelMode": "driving", "query": "Iwamizawa Service Area", "lat": 43.18, "lng": 141.79, "mapcode": "", "duration": "ขับรถ ~2 ชม.", "note": "เข้าห้องน้ำ ทานมื้อกลางวัน ถึง 12:30", "checked": false, "rating": 0}, {"id": "d3-4", "time": "12:30", "title": "ขับเข้าซัปโปโร ไปโรงแรม", "category": "car", "travelMode": "driving", "query": "La'gent Stay Sapporo Odori", "lat": 43.058, "lng": 141.357, "mapcode": "", "duration": "ขับรถ ~1 ชม.", "note": "", "checked": false, "rating": 0}, {"id": "d3-5", "time": "13:30", "title": "ส่งครอบครัว + ฝากกระเป๋า 5 ใบที่โรงแรม", "category": "hotel", "travelMode": "walking", "query": "La'gent Stay Sapporo Odori", "lat": 43.058, "lng": 141.357, "mapcode": "", "duration": "", "note": "นั่งพักหรือเดินเล่นรอเช็กอิน 15:00", "checked": false, "rating": 0}, {"id": "d3-6", "time": "13:45", "title": "เติม Regular เต็มถัง ENEOS → คืนรถ ORIX", "category": "car", "travelMode": "driving", "query": "ORIX Rent a Car Sapporo", "lat": 43.0687, "lng": 141.3508, "mapcode": "", "duration": "", "note": "⚠️ เช็กว่าคืนรถสาขาไหน แล้วแก้คำค้นหา · คนขับเดิน/แท็กซี่กลับโรงแรม", "checked": false, "rating": 0}, {"id": "d3-7", "time": "15:00", "title": "เช็กอิน La'gent Stay Sapporo Odori", "category": "hotel", "travelMode": "walking", "query": "La'gent Stay Sapporo Odori", "lat": 43.058, "lng": 141.357, "mapcode": "", "duration": "", "note": "เที่ยวซัปโปโรต่อได้ทันที", "checked": false, "rating": 0}]}, {"day": 4, "dateLabel": "9 มี.ค.", "shortCity": "โอตารุ", "cityName": "โอตารุ (Otaru)", "title": "นั่งรถไฟ JR เที่ยวโอตารุ 🚃", "coords": [43.1907, 140.9947], "fallbackWeather": {"temp": 1, "min": -3, "max": 4, "rain": 40, "wind": 12, "code": 71}, "stops": [{"id": "d4-1", "time": "08:00", "title": "ออกจากโรงแรมไป Sapporo Station", "category": "train", "travelMode": "walking", "query": "Sapporo Station", "lat": 43.0687, "lng": 141.3508, "mapcode": "", "duration": "", "note": "เดิน หรือรถไฟใต้ดินจาก Odori 1 สถานี", "checked": false, "rating": 0}, {"id": "d4-2", "time": "09:00", "title": "JR Sapporo → Otaru", "category": "train", "travelMode": "transit", "query": "Otaru Station", "lat": 43.1977, "lng": 140.9937, "mapcode": "", "duration": "รถไฟ ~35–40 นาที", "note": "Rapid Airport หรือขบวนที่ไป Otaru · ราว 800 เยน/เที่ยว · แตะ IC Card ได้", "checked": false, "rating": 0}, {"id": "d4-3", "time": "10:00", "title": "ตลาดซังคาคุ (Sankaku Market)", "category": "food", "travelMode": "walking", "query": "Sankaku Market Otaru", "lat": 43.1977, "lng": 140.9945, "mapcode": "", "duration": "", "note": "ข้าวหน้าปลาดิบ ปู ไข่ปลาแซลมอน · มื้อสาย/กลางวันเร็ว ๆ", "checked": false, "rating": 0}, {"id": "d4-4", "time": "11:10", "title": "คลองโอตารุ (Otaru Canal)", "category": "sightseeing", "travelMode": "walking", "query": "Asakusa Bridge Otaru", "lat": 43.196, "lng": 141, "mapcode": "", "duration": "", "note": "ถ่ายรูปที่ Asakusa Bridge ไม่ต้องเดินจนสุดคลอง (ถึง 11:45)", "checked": false, "rating": 0}, {"id": "d4-5", "time": "12:30", "title": "พิพิธภัณฑ์กล่องดนตรี (Otaru Music Box Museum)", "category": "sightseeing", "travelMode": "walking", "query": "Otaru Music Box Museum", "lat": 43.1906, "lng": 141.008, "mapcode": "", "duration": "", "note": "⚠️ เวลาประมาณ ปรับได้ · เดินต่อตามถนนจากคลอง", "checked": false, "rating": 0}, {"id": "d4-6", "time": "15:00", "title": "JR Otaru → Sapporo", "category": "train", "travelMode": "transit", "query": "Sapporo Station", "lat": 43.0687, "lng": 141.3508, "mapcode": "", "duration": "รถไฟ ~35–40 นาที", "note": "⚠️ เวลาประมาณ ปรับได้ · ", "checked": false, "rating": 0}]}, {"day": 5, "dateLabel": "10 มี.ค.", "shortCity": "ซัปโปโร", "cityName": "ซัปโปโร (Sapporo)", "title": "เที่ยวซัปโปโร อาหารทะเล & ช้อปทานุกิโคจิ 🦀", "coords": [43.0598, 141.3484], "fallbackWeather": {"temp": 1, "min": -3, "max": 4, "rain": 40, "wind": 12, "code": 71}, "stops": [{"id": "d5-1", "time": "09:30", "title": "Odori Park & Sapporo TV Tower", "category": "sightseeing", "travelMode": "walking", "query": "Sapporo TV Tower", "lat": 43.0611, "lng": 141.3564, "mapcode": "", "duration": "", "note": "⚠️ เวลาประมาณ ปรับได้ · ใกล้โรงแรม", "checked": false, "rating": 0}, {"id": "d5-2", "time": "11:30", "title": "มื้ออาหารทะเล ตลาดนิโจ", "category": "food", "travelMode": "walking", "query": "Nijo Market Sapporo", "lat": 43.059, "lng": 141.358, "mapcode": "", "duration": "", "note": "⚠️ เวลาประมาณ ปรับได้ · ", "checked": false, "rating": 0}, {"id": "d5-3", "time": "14:00", "title": "ช้อปปิ้งทานุกิโคจิ", "category": "sightseeing", "travelMode": "walking", "query": "Tanukikoji Shopping Street", "lat": 43.0573, "lng": 141.354, "mapcode": "", "duration": "", "note": "⚠️ เวลาประมาณ ปรับได้ · ", "checked": false, "rating": 0}]}, {"day": 6, "dateLabel": "11 มี.ค.", "shortCity": "คาวากุจิโกะ", "cityName": "คาวากุจิโกะ (Kawaguchiko)", "title": "ซัปโปโร ✈️ โตเกียว → คาวากุจิโกะ", "coords": [35.498, 138.769], "fallbackWeather": {"temp": 6, "min": 0, "max": 11, "rain": 20, "wind": 9, "code": 2}, "stops": [{"id": "d6-1", "time": "07:00", "title": "เช็กเอาต์ La'gent Stay", "category": "hotel", "travelMode": "transit", "query": "La'gent Stay Sapporo Odori", "lat": 43.058, "lng": 141.357, "mapcode": "", "duration": "เดินจากโรงแรม 2 นาที ไปขึ้นป้ายรถบัสสนามบิน 1 ชม. 15 นาที – 1 ชม. 20 นาที", "note": "ท่าอากาศยานชิโตะเซะแห่งใหม่ ไป ท่าอากาศยานนานาชาติโตเกียว (ฮาเนดะ)", "checked": false, "rating": 0}, {"id": "d6-2", "time": "07:30", "title": "รถบัส Sapporo → New Chitose", "category": "bus", "travelMode": "transit", "query": "New Chitose Airport Domestic Terminal", "lat": 42.7752, "lng": 141.6923, "mapcode": "", "duration": "รถบัส 1 ชม. 15 นาที – 1 ชม. 20 นาที", "note": "เดินจากโรงแรม 2 นาทีไปป้ายรถบัสสนามบิน · ลงที่อาคารผู้โดยสารในประเทศ (Domestic)", "checked": false, "rating": 0}, {"id": "d6-3", "time": "10:35", "title": "บิน JL506 New Chitose (ในประเทศ) → ฮาเนดะ T1", "category": "airport", "travelMode": "transit", "query": "New Chitose Airport Domestic Terminal", "lat": 42.7875, "lng": 141.681, "mapcode": "", "duration": "1 ชม. 45 นาที (ถึง 12:20)", "note": "เช็กอิน/โหลดกระเป๋าที่เคาน์เตอร์ JAL อาคารในประเทศ · ปิดรับกระเป๋าก่อนบินประมาณ 20 นาที · น้ำหนักกระเป๋าฟรีของเที่ยวบินในประเทศมักน้อยกว่าขาบินระหว่างประเทศ ตรวจใน \"รายละเอียดสัมภาระ\"", "checked": false, "rating": 0}, {"id": "d6-3b", "time": "12:20", "title": "ถึงฮาเนดะ T1 (JAL) รับกระเป๋า", "category": "airport", "travelMode": "transit", "query": "Haneda Airport Terminal 1", "lat": 35.5492, "lng": 139.7843, "mapcode": "", "duration": "", "note": "ต่อรถไปคาวากุจิโกะ", "checked": false, "rating": 0}, {"id": "d6-4", "time": "13:30", "title": "เดินทางไปคาวากุจิโกะ", "category": "bus", "travelMode": "transit", "query": "Kawaguchiko Station", "lat": 35.4983, "lng": 138.7686, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ใส่บัส/รถไฟที่จองไว้", "checked": false, "rating": 0}, {"id": "d6-5", "time": "17:00", "title": "เช็กอิน Toyoko Inn Fuji Kawaguchiko Ohashi", "category": "hotel", "travelMode": "walking", "query": "Toyoko Inn Fuji Kawaguchiko Ohashi", "lat": 35.505, "lng": 138.77, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ", "checked": false, "rating": 0}]}, {"day": 7, "dateLabel": "12 มี.ค.", "shortCity": "คาวากุจิโกะ", "cityName": "คาวากุจิโกะ (Kawaguchiko)", "title": "ย้ายเข้า UBUYA ออนเซ็นวิวฟูจิ ♨️", "coords": [35.498, 138.769], "fallbackWeather": {"temp": 6, "min": 0, "max": 11, "rain": 20, "wind": 9, "code": 2}, "stops": [{"id": "d7-1", "time": "10:00", "title": "เช็กเอาต์ Toyoko Inn", "category": "hotel", "travelMode": "walking", "query": "Toyoko Inn Fuji Kawaguchiko Ohashi", "lat": 35.505, "lng": 138.77, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ", "checked": false, "rating": 0}, {"id": "d7-2", "time": "15:00", "title": "เช็กอิน UBUYA", "category": "hotel", "travelMode": "transit", "query": "UBUYA Kawaguchiko", "lat": 35.5139, "lng": 138.7672, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ออนเซ็นระดับพรีเมียม วิวภูเขาไฟฟูจิ", "checked": false, "rating": 0}]}, {"day": 8, "dateLabel": "13 มี.ค.", "shortCity": "คาวากุจิโกะ", "cityName": "คาวากุจิโกะ (Kawaguchiko)", "title": "พักผ่อนเต็มวันที่ UBUYA 🗻", "coords": [35.498, 138.769], "fallbackWeather": {"temp": 6, "min": 0, "max": 11, "rain": 20, "wind": 9, "code": 2}, "stops": [{"id": "d8-1", "time": "09:00", "title": "พักผ่อน แช่ออนเซ็น ชมวิวฟูจิ", "category": "hotel", "travelMode": "walking", "query": "UBUYA Kawaguchiko", "lat": 35.5139, "lng": 138.7672, "mapcode": "", "duration": "", "note": "ทั้งวัน", "checked": false, "rating": 0}]}, {"day": 9, "dateLabel": "14 มี.ค.", "shortCity": "ฮาเนดะ", "cityName": "ฮาเนดะ (Haneda)", "title": "คาวากุจิโกะ → โรงแรมสนามบินฮาเนดะ", "coords": [35.5494, 139.7798], "fallbackWeather": {"temp": 10, "min": 5, "max": 14, "rain": 15, "wind": 11, "code": 1}, "stops": [{"id": "d9-1", "time": "11:00", "title": "เช็กเอาต์ UBUYA", "category": "hotel", "travelMode": "walking", "query": "UBUYA Kawaguchiko", "lat": 35.5139, "lng": 138.7672, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ", "checked": false, "rating": 0}, {"id": "d9-2", "time": "12:00", "title": "เดินทางไปฮาเนดะ", "category": "bus", "travelMode": "transit", "query": "Haneda Airport Terminal 3", "lat": 35.5444, "lng": 139.7686, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ใส่บัสที่จองไว้", "checked": false, "rating": 0}, {"id": "d9-3", "time": "15:00", "title": "เช็กอิน Hotel Villa Fontaine Grand Haneda Airport", "category": "hotel", "travelMode": "walking", "query": "Hotel Villa Fontaine Grand Haneda Airport", "lat": 35.5463, "lng": 139.7686, "mapcode": "", "duration": "", "note": "⚠️ ยังไม่มีเวลาจริง ใส่เวลาให้ตรงตั๋ว · ", "checked": false, "rating": 0}]}, {"day": 10, "dateLabel": "15 มี.ค.", "shortCity": "โตเกียว", "cityName": "โตเกียว (Tokyo)", "title": "เที่ยวเก็บตกโตเกียว ช้อปปิ้ง 🛍️", "coords": [35.6812, 139.7671], "fallbackWeather": {"temp": 10, "min": 5, "max": 14, "rain": 15, "wind": 11, "code": 1}, "stops": [{"id": "d10-1", "time": "10:00", "title": "เที่ยว/ช้อปปิ้งในโตเกียว", "category": "sightseeing", "travelMode": "transit", "query": "Tokyo Station", "lat": 35.6812, "lng": 139.7671, "mapcode": "", "duration": "", "note": "⚠️ ใส่ย่านที่จะไปจริง", "checked": false, "rating": 0}]}, {"day": 11, "dateLabel": "16 มี.ค.", "shortCity": "กลับไทย", "cityName": "ฮาเนดะ (Haneda)", "title": "ฮาเนดะ → บินกลับไทย ✈️", "coords": [35.5494, 139.7798], "fallbackWeather": {"temp": 10, "min": 5, "max": 14, "rain": 15, "wind": 11, "code": 1}, "stops": [{"id": "d11-1", "time": "07:00", "title": "เช็กเอาต์ Villa Fontaine Grand", "category": "hotel", "travelMode": "walking", "query": "Hotel Villa Fontaine Grand Haneda Airport", "lat": 35.5463, "lng": 139.7686, "mapcode": "", "duration": "", "note": "โรงแรมเชื่อมกับอาคาร T3 เดินไปเคาน์เตอร์ได้เลย", "checked": false, "rating": 0}, {"id": "d11-1b", "time": "07:35", "title": "เช็กอิน & โหลดกระเป๋า การบินไทย (T3)", "category": "airport", "travelMode": "walking", "query": "Haneda Airport Terminal 3", "lat": 35.5444, "lng": 139.7686, "mapcode": "", "duration": "", "note": "ถึงก่อนบินประมาณ 3 ชม. · ของที่ซื้อแบบ Tax-free ต้องผ่านด่านศุลกากรขอคืนภาษีก่อนเช็กอิน (ระบบใหม่ตั้งแต่ พ.ย. 2026)", "checked": false, "rating": 0}, {"id": "d11-2", "time": "10:35", "title": "บิน HND T3 → BKK (การบินไทย · ตรวจเลขเที่ยวบินในการจอง)", "category": "airport", "travelMode": "transit", "query": "Haneda Airport Terminal 3", "lat": 35.5444, "lng": 139.7686, "mapcode": "", "duration": "~7 ชม. 5 นาที (ถึงไทย 15:40 เวลาไทย)", "note": "ปรับนาฬิกา −2 ชม. · ขอคืนภาษี Tax-free ที่ด่านศุลกากรก่อนเช็กอิน", "checked": false, "rating": 0}, {"id": "d11-3", "time": "15:40", "title": "ถึงสุวรรณภูมิ → กลับบ้าน 🏠", "category": "home", "travelMode": "driving", "query": "Suvarnabhumi Airport Arrivals", "lat": 13.69, "lng": 100.7501, "mapcode": "", "duration": "", "note": "เวลาไทย", "checked": false, "rating": 0}]}], "hotels": [{"id": "h1", "night": "Day 1–2 (2 คืน)", "city": "บิเอะ", "name": "CHILL VILLAGE", "checkin": "15:00", "checkout": "", "parking": "มีที่จอด (ยืนยันกับเจ้าของ)", "ref": "", "mapcode": "", "query": "CHILL VILLAGE Biei", "rating": 0}, {"id": "h2", "night": "Day 3–5 (3 คืน)", "city": "ซัปโปโร", "name": "La'gent Stay Sapporo Odori", "checkin": "15:00", "checkout": "", "parking": "ไม่ใช้ (คืนรถแล้ว)", "ref": "", "mapcode": "", "query": "La'gent Stay Sapporo Odori", "rating": 0}, {"id": "h3", "night": "Day 6 (1 คืน)", "city": "คาวากุจิโกะ", "name": "Toyoko Inn Fuji Kawaguchiko Ohashi", "checkin": "", "checkout": "", "parking": "", "ref": "", "mapcode": "", "query": "Toyoko Inn Fuji Kawaguchiko Ohashi", "rating": 0}, {"id": "h4", "night": "Day 7–8 (2 คืน)", "city": "คาวากุจิโกะ", "name": "UBUYA", "checkin": "", "checkout": "", "parking": "", "ref": "", "mapcode": "", "query": "UBUYA Kawaguchiko", "rating": 0}, {"id": "h5", "night": "Day 9–10 (2 คืน)", "city": "ฮาเนดะ", "name": "Hotel Villa Fontaine Grand Haneda Airport", "checkin": "", "checkout": "", "parking": "", "ref": "", "mapcode": "", "query": "Hotel Villa Fontaine Grand Haneda Airport", "rating": 0}], "checklist": [{"id": "c1", "text": "พาสปอร์ตครบทุกเล่ม", "checked": false}, {"id": "c2", "text": "ใบขับขี่สากล (IDP) + ใบขับขี่ไทยตัวจริง (ขับรถฮอกไกโด 6–8 มี.ค.)", "checked": false}, {"id": "c3", "text": "บัตร IC Card (Suica / ICOCA)", "checked": false}, {"id": "c4", "text": "❄️ ชุดลุยหิมะ: เสื้อกันน้ำ, ถุงมือ, รองเท้ากันลื่น, ถุงร้อน Kairo (บิเอะติดลบ)", "checked": false}, {"id": "c5", "text": "ตั๋วเครื่องบินซัปโปโร → โตเกียว (11 มี.ค.) & บัสไปคาวากุจิโกะ", "checked": false}, {"id": "c6", "text": "สายชาร์จ / Powerbank / หัวแปลงปลั๊ก / Pocket Wi-Fi", "checked": false}]};
     function getDefaultData() {
-      return {
-        selectedDay: 1,
-        activeTab: 'itinerary',
-        roleOrder: [0, 1, 2, 3],
-        days: [
-          {
-            day: 1, dateLabel: 'วันที่ 1', shortCity: 'โตเกียว', cityName: 'โตเกียว (Tokyo)',
-            title: 'กรุงเทพฯ → นาริตะ → เข้าเมืองโตเกียว',
-            coords: [35.6895, 139.6917],
-            fallbackWeather: { temp: 10, min: 5, max: 13, rain: 10, wind: 11, code: 1 },
-            stops: [
-              { id: 'd1-1', time: '00:30', title: 'บินจากไทย (BKK) → สนามบินนาริตะ (NRT)', category: 'airport', travelMode: 'transit', query: 'Narita International Airport', lat: 35.7720, lng: 140.3929, mapcode: '137 645 224*71', duration: 'เที่ยวบิน ~6 ชม.', note: 'ผ่าน ตม. รับกระเป๋า และซื้อ/เติมเงินบัตร Suica หรือ ICOCA', checked: false, rating: 0 },
-              { id: 'd1-2', time: '10:30', title: 'นั่งรถไฟ Narita Express (N\'EX) เข้าชินจูกุ', category: 'train', travelMode: 'transit', query: 'Shinjuku Station Tokyo', lat: 35.6896, lng: 139.7006, mapcode: '', duration: 'รถไฟ ~85 นาที', note: 'จองที่นั่งระบุเลขเบาะที่เคาน์เตอร์ JR East สะดวกมีที่วางกระเป๋าใบใหญ่', checked: false, rating: 0 },
-              { id: 'd1-3', time: '15:00', title: 'เช็กอิน Hotel Gracery Shinjuku & เดินชิมราเมง', category: 'hotel', travelMode: 'walking', query: 'Hotel Gracery Shinjuku', lat: 35.6951, lng: 139.7021, mapcode: '676 312*14', duration: 'เดิน 5 นาที', note: 'โรงแรมหัวก็อตซิลล่า พักผ่อนเตรียมตัวลุยชินคันเซ็นพรุ่งนี้', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 2, dateLabel: 'วันที่ 2', shortCity: 'ยูซาวะ', cityName: 'กาล่า ยูซาวะ (Gala Yuzawa)',
-            title: 'นั่งชินคันเซ็นไปลุยหิมะ Gala Yuzawa ❄️',
-            coords: [36.9508, 138.7995],
-            fallbackWeather: { temp: -1, min: -5, max: 2, rain: 60, wind: 14, code: 73 },
-            stops: [
-              { id: 'd2-1', time: '07:40', title: 'ขึ้นชินคันเซ็น Joetsu Shinkansen (สถานีโตเกียว)', category: 'train', travelMode: 'transit', query: 'Tokyo Station Shinkansen', lat: 35.6812, lng: 139.7671, mapcode: '', duration: 'ชินคันเซ็น ~75 นาที', note: 'ลงถึงหน้าลานสกี GALA Yuzawa Station เลย! เตรียมซื้อข้าวกล่องเอกิเบนขึ้นไปกินบนรถ', checked: false, rating: 0 },
-              { id: 'd2-2', time: '09:30', title: 'ลุยหิมะ & เล่นสกี/สเลดจ์ที่ Gala Yuzawa Snow Resort', category: 'snow', travelMode: 'walking', query: 'GALA Yuzawa Snow Resort', lat: 36.9508, lng: 138.7995, mapcode: '253 451 112*45', duration: 'อยู่ในสถานี', note: 'เช่าชุดกันหิมะ ถุงมือ รองเท้าบูทได้ที่เคาน์เตอร์ชั้น 2 นั่งกระเช้ากอนโดล่าขึ้นลานหิมะ', checked: false, rating: 0 },
-              { id: 'd2-3', time: '16:30', title: 'นั่งชินคันเซ็นกลับโตเกียว & ทานเนื้อย่างชินจูกุ', category: 'food', travelMode: 'transit', query: 'Shinjuku Yakiniku', lat: 35.6938, lng: 139.7034, mapcode: '', duration: 'ชินคันเซ็น ~75 นาที', note: 'แวะแช่ออนเซ็นที่สถานี Gala ก่อนกลับ หรือกลับมาฉลองมื้อเย็นที่ชินจูกุ', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 3, dateLabel: 'วันที่ 3', shortCity: 'โตเกียว', cityName: 'โตเกียว (Tokyo)',
-            title: 'ตะลุย One Piece ชิบูย่า 🏴‍☠️ + รถไฟเที่ยวโตเกียว',
-            coords: [35.6595, 139.7004],
-            fallbackWeather: { temp: 11, min: 5, max: 14, rain: 15, wind: 10, code: 2 },
-            stops: [
-              { id: 'd3-1', time: '09:30', title: 'วัดเซ็นโซจิ (อาซากุสะ) นั่งรถไฟใต้ดิน Ginza Line', category: 'sightseeing', travelMode: 'transit', query: 'Senso-ji Temple Asakusa', lat: 35.7148, lng: 139.7967, mapcode: '', duration: 'รถไฟ ~25 นาที', note: 'ถ่ายรูปโคมแดง คามินาริมง และชิมขนมถนนนากามิเสะ', checked: false, rating: 0 },
-              { id: 'd3-2', time: '13:30', title: 'ONE PIECE Mugiwara Store สาขาชิบูย่า (Shibuya MAGNET)', category: 'onepiece', travelMode: 'transit', query: 'ONE PIECE Mugiwara Store Shibuya', lat: 35.6598, lng: 139.7009, mapcode: '', duration: 'รถไฟ ~30 นาที', note: 'ร้านทางการหมวกฟาง! ถ่ายรูปกับหุ่นลูฟี่-โซโล และช้อปของสะสม Limited ญี่ปุ่น', checked: false, rating: 0 },
-              { id: 'd3-3', time: '17:00', title: 'ห้าแยกชิบูย่า & ชมวิว Shibuya Sky', category: 'sightseeing', travelMode: 'walking', query: 'Shibuya Sky Tokyo', lat: 35.6584, lng: 139.7022, mapcode: '', duration: 'เดิน 3 นาที', note: 'จองตั๋วรอบพระอาทิตย์ตกไว้ล่วงหน้า วิวสวยอลังการทั้งเมืองโตเกียว', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 4, dateLabel: 'วันที่ 4', shortCity: 'คาวากุจิโกะ', cityName: 'คาวากุจิโกะ (Kawaguchiko)',
-            title: 'รับรถเช่า 🚗 → เก็บสตรอว์เบอร์รี 🍓 → ฟูจิคาวากุจิโกะ',
-            coords: [35.5162, 138.7547],
-            fallbackWeather: { temp: 8, min: 2, max: 11, rain: 10, wind: 9, code: 1 },
-            stops: [
-              { id: 'd4-1', time: '08:30', title: 'รับรถเช่า Toyota Rent a Car ชินจูกุ (เช็กยางหิมะ & ETC)', category: 'car', travelMode: 'walking', query: 'Toyota Rent a Car Shinjuku', lat: 35.6915, lng: 139.6968, mapcode: '645 771*42', duration: 'เดิน 8 นาที', note: 'ตรวจรอยรอบคัน เช็กการ์ด ETC และยืนยันว่ามียางหิมะ (Studless Tire)', checked: false, rating: 0 },
-              { id: 'd4-2', time: '11:00', title: 'เก็บสตรอว์เบอร์รีสดจากต้น (Yamanashi Strawberry Farm)', category: 'strawberry', travelMode: 'driving', query: 'Ichigo Kari Center Yamanashi', lat: 35.6540, lng: 138.6895, mapcode: '59 387 540*21', duration: 'ขับรถ ~1 ชม. 45 น.', note: 'บุฟเฟต์เก็บกินสดในโรงเรือนอุ่นๆ 30 นาที พันธุ์ Akihime หวานฉ่ำมาก (เตรียมทิชชู่เปียก)', checked: false, rating: 0 },
-              { id: 'd4-3', time: '14:30', title: 'สวนโออิชิ (Oishi Park) ริมทะเลสาบคาวากุจิโกะ', category: 'sightseeing', travelMode: 'driving', query: 'Oishi Park Kawaguchiko', lat: 35.5228, lng: 138.7460, mapcode: '161 362 473*33', duration: 'ขับรถ ~40 นาที', note: 'ชมวิวฟูจิเต็มตา จอดรถฟรี แวะชิมซอฟต์ครีมบลูเบอร์รี', checked: false, rating: 0 },
-              { id: 'd4-4', time: '17:00', title: 'เช็กอิน Kukuna Onsen Ryokan (แช่ออนเซ็นวิวฟูจิ)', category: 'hotel', travelMode: 'driving', query: 'Kukuna Kawaguchiko', lat: 35.5112, lng: 138.7699, mapcode: '161 304 574*11', duration: 'ขับรถ ~8 นาที', note: 'จอดรถฟรีหน้าโรงแรม แช่ออนเซ็นและทานมื้อเย็นไคเซกิ', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 5, dateLabel: 'วันที่ 5', shortCity: 'ทาคายามะ', cityName: 'ทาคายามะ (Takayama)',
-            title: 'ขับรถชมวิวแอลป์ญี่ปุ่น 🚗 → เมืองเก่าทาคายามะ',
-            coords: [36.1461, 137.2522],
-            fallbackWeather: { temp: 4, min: -2, max: 8, rain: 30, wind: 8, code: 3 },
-            stops: [
-              { id: 'd5-1', time: '08:30', title: 'เจดีย์แดง Chureito Pagoda (มุมมหาชนฟูจิ)', category: 'sightseeing', travelMode: 'driving', query: 'Chureito Pagoda Fujiyoshida', lat: 35.5011, lng: 138.8014, mapcode: '161 247 063*65', duration: 'ขับรถ ~12 นาที', note: 'ขึ้นบันได 398 ขั้น ตอนเช้าแสงสวยคนยังไม่แน่น', checked: false, rating: 0 },
-              { id: 'd5-2', time: '13:30', title: 'เดินเมืองเก่าซันมาจิซูจิ (Sanmachi Suji) & ซูชิเนื้อฮิดะ', category: 'food', travelMode: 'driving', query: 'Sanmachi Suji Takayama', lat: 36.1426, lng: 137.2597, mapcode: '191 196 314*04', duration: 'ขับรถ ~3 ชม.', note: 'ชิมซูชิเนื้อฮิดะบนขนมเซมเบ้ และชิมสาเกท้องถิ่น', checked: false, rating: 0 },
-              { id: 'd5-3', time: '17:30', title: 'เช็กอิน Wat Hotel & Spa Hida Takayama', category: 'hotel', travelMode: 'driving', query: 'Wat Hotel & Spa Hida Takayama', lat: 36.1394, lng: 137.2546, mapcode: '191 165 654*73', duration: 'ขับรถ ~5 นาที', note: 'มีบ่อออนเซ็นส่วนตัวให้จองฟรี ที่จอดรถ ¥800/คืน', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 6, dateLabel: 'วันที่ 6', shortCity: 'เกียวโต', cityName: 'เกียวโต (Kyoto)',
-            title: 'ชิราคาวาโกะหิมะขาว ❄️ → ขับรถล่องใต้เข้าเกียวโต',
-            coords: [35.0116, 135.7681],
-            fallbackWeather: { temp: 9, min: 3, max: 12, rain: 20, wind: 10, code: 2 },
-            stops: [
-              { id: 'd6-1', time: '09:00', title: 'หมู่บ้านมรดกโลกชิราคาวาโกะ (Shirakawa-go)', category: 'snow', travelMode: 'driving', query: 'Shirakawa-go Village', lat: 36.2566, lng: 136.9066, mapcode: '549 019 250*25', duration: 'ขับรถ ~50 นาที', note: 'ชมบ้านทรงกัชโชสึคุริ ขึ้นจุดชมวิว Shiroyama (มีรถชัทเทิลบัสขึ้นจุดชมวิว ¥200)', checked: false, rating: 0 },
-              { id: 'd6-2', time: '15:30', title: 'เดินเล่นย่านกิออน (Gion) & วัดคิโยมิสึเดระ', category: 'sightseeing', travelMode: 'driving', query: 'Gion Kyoto', lat: 35.0037, lng: 135.7751, mapcode: '7 588 041*55', duration: 'ขับรถ ~3 ชม. 15 น.', note: 'จอดรถที่ลาน Coin Parking ใกล้โรงแรมแล้วเดินเที่ยวตอนเย็น', checked: false, rating: 0 },
-              { id: 'd6-3', time: '19:00', title: 'เช็กอิน Mitsui Garden Hotel Kyoto', category: 'hotel', travelMode: 'driving', query: 'Mitsui Garden Hotel Kyoto Shinmachi Bettei', lat: 35.0036, lng: 135.7568, mapcode: '7 586 581*19', duration: 'ขับรถ ~10 นาที', note: 'โรงแรมสไตล์ญี่ปุ่นร่วมสมัย มีบ่ออาบน้ำรวมให้ผ่อนคลายหลังขับรถไกล', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 7, dateLabel: 'วันที่ 7', shortCity: 'โอซาก้า', cityName: 'โอซาก้า (Osaka)',
-            title: 'นั่งรถบัสเที่ยวเกียวโต 🚌 → ขับรถเข้าโอซาก้า',
-            coords: [34.6937, 135.5023],
-            fallbackWeather: { temp: 12, min: 6, max: 15, rain: 15, wind: 11, code: 1 },
-            stops: [
-              { id: 'd7-1', time: '08:30', title: 'นั่งรถประจำทางเกียวโต (Kyoto City Bus) ไปวัดทองคำ Kinkaku-ji', category: 'bus', travelMode: 'transit', query: 'Kinkaku-ji Temple Kyoto', lat: 35.0394, lng: 135.7292, mapcode: '', duration: 'รถบัสสาย 205 (~35 น.)', note: 'ขึ้นประตูหลังแตะบัตร ICOCA ตอนลงประตูหน้า (ค่าโดยสาร ¥230)', checked: false, rating: 0 },
-              { id: 'd7-2', time: '12:00', title: 'ศาลเจ้าฟูชิมิอินาริ (เสาโทริอิหมื่นต้น)', category: 'sightseeing', travelMode: 'driving', query: 'Fushimi Inari Taisha Kyoto', lat: 34.9671, lng: 135.7727, mapcode: '7 438 117*30', duration: 'ขับรถ ~30 นาที', note: 'ขับรถรับของจากโรงแรมแล้วแวะก่อนยิงตรงเข้าโอซาก้า', checked: false, rating: 0 },
-              { id: 'd7-3', time: '17:00', title: 'เช็กอิน Cross Hotel Osaka & ตะลุยโดทงโบริ', category: 'food', travelMode: 'driving', query: 'Cross Hotel Osaka', lat: 34.6701, lng: 135.5008, mapcode: '1 315 510*17', duration: 'ขับรถ ~50 นาที', note: 'จอดรถที่ตึกโรงแรม (¥2,000/คืน) เดินไปป้ายกูลิโกะ 2 นาที!', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 8, dateLabel: 'วันที่ 8', shortCity: 'โอซาก้า', cityName: 'โอซาก้า (Osaka)',
-            title: 'โอซาก้าเต็มวัน: USJ / ตลาดคุโรมง & One Piece Store 🏴‍☠️',
-            coords: [34.6654, 135.4323],
-            fallbackWeather: { temp: 13, min: 7, max: 16, rain: 10, wind: 10, code: 1 },
-            stops: [
-              { id: 'd8-1', time: '08:30', title: 'Universal Studios Japan (USJ) นั่งรถไฟ JR', category: 'train', travelMode: 'transit', query: 'Universal Studios Japan Osaka', lat: 34.6654, lng: 135.4323, mapcode: '', duration: 'รถไฟ ~25 นาที', note: 'พักพวงมาลัย 1 วัน! ลุย Super Nintendo World หรือเลือกสายกินไปตลาดปลาคุโรมง', checked: false, rating: 0 },
-              { id: 'd8-2', time: '17:30', title: 'ONE PIECE Mugiwara Store สาขาโอซาก้า (Abeno Q\'s Mall)', category: 'onepiece', travelMode: 'transit', query: 'ONE PIECE Mugiwara Store Osaka Abeno', lat: 34.6442, lng: 135.5117, mapcode: '', duration: 'รถไฟ ~20 นาที', note: 'เก็บตกของสะสม One Piece สาขาคันไซ และแวะช้อปปิ้งชินไซบาชิต่อ', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 9, dateLabel: 'วันที่ 9', shortCity: 'นาโกย่า', cityName: 'นาโกย่า (Nagoya)',
-            title: 'โอซาก้า → ขับรถแวะจุดพักรถ & ปราสาทนาโกย่า 🚗',
-            coords: [35.1815, 136.9066],
-            fallbackWeather: { temp: 11, min: 5, max: 14, rain: 20, wind: 12, code: 2 },
-            stops: [
-              { id: 'd9-1', time: '11:30', title: 'ปราสาทนาโกย่า & ข้าวหน้าปลาไหล Hitsumabushi', category: 'food', travelMode: 'driving', query: 'Nagoya Castle', lat: 35.1856, lng: 136.8990, mapcode: '4 348 168*55', duration: 'ขับรถ ~2 ชม. 15 น.', note: 'จัดมื้อเด็ดข้าวหน้าปลาไหลย่าง 3 สไตล์ร้าน Atsuta Horaiken', checked: false, rating: 0 },
-              { id: 'd9-2', time: '16:00', title: 'เช็กอิน Nagoya JR Gate Tower Hotel', category: 'hotel', travelMode: 'driving', query: 'Nagoya JR Gate Tower Hotel', lat: 35.1722, lng: 136.8825, mapcode: '4 287 540*22', duration: 'ขับรถ ~15 นาที', note: 'มื้อดึกห้ามพลาดปีกไก่ทอดยามะจัง (Sekai no Yamachan)', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 10, dateLabel: 'วันที่ 10', shortCity: 'โตเกียว', cityName: 'โตเกียว (Tokyo)',
-            title: 'นาโกย่า → คืนรถเช่าโตเกียว 🚗 → ช้อปปิ้งส่งท้าย',
-            coords: [35.6938, 139.7034],
-            fallbackWeather: { temp: 12, min: 6, max: 15, rain: 10, wind: 11, code: 1 },
-            stops: [
-              { id: 'd10-1', time: '11:30', title: 'จุดพักรถ Ebina SA (ชิมเมลอนปังชื่อดัง)', category: 'car', travelMode: 'driving', query: 'Ebina Service Area Upbound', lat: 35.4292, lng: 139.4063, mapcode: '15 622 254*80', duration: 'ขับรถ ~3 ชม. 20 น.', note: 'จุดพักรถที่ใหญ่และของกินเยอะที่สุดบนทางด่วน Tomei', checked: false, rating: 0 },
-              { id: 'd10-2', time: '15:00', title: 'เติมน้ำมัน Regular เต็มถัง & คืนรถเช่าชินจูกุ', category: 'car', travelMode: 'driving', query: 'Toyota Rent a Car Shinjuku', lat: 35.6915, lng: 139.6968, mapcode: '645 771*42', duration: 'ขับรถ ~55 นาที', note: 'เก็บใบเสร็จน้ำมัน เคลียร์ค่าทางด่วน ETC และตรวจของบนรถให้ครบ', checked: false, rating: 0 },
-              { id: 'd10-3', time: '18:00', title: 'เช็กอิน Shinjuku Prince Hotel & ช้อป Don Quijote', category: 'hotel', travelMode: 'walking', query: 'Shinjuku Prince Hotel', lat: 35.6941, lng: 139.7005, mapcode: '676 191*63', duration: 'เดิน 5 นาที', note: 'จัดกระเป๋าใบใหญ่ ชั่งน้ำหนักให้ไม่เกินเกณฑ์ก่อนกลับพรุ่งนี้', checked: false, rating: 0 }
-            ]
-          },
-          {
-            day: 11, dateLabel: 'วันที่ 11', shortCity: 'กลับไทย', cityName: 'นาริตะ (Narita)',
-            title: 'เก็บตกของฝาก → นาริตะ → บินกลับประเทศไทย ✈️',
-            coords: [35.7720, 140.3929],
-            fallbackWeather: { temp: 12, min: 6, max: 15, rain: 15, wind: 13, code: 2 },
-            stops: [
-              { id: 'd11-1', time: '10:00', title: 'เดินตลาดอะเมโยโกะ (อุเอโนะ) เก็บตกของฝาก', category: 'sightseeing', travelMode: 'transit', query: 'Ameyoko Market Ueno', lat: 35.7101, lng: 139.7745, mapcode: '', duration: 'รถไฟ ~20 นาที', note: 'ฝากกระเป๋าที่ตู้ล็อกเกอร์สถานี Keisei Ueno ก่อนเดินซื้อขนม', checked: false, rating: 0 },
-              { id: 'd11-2', time: '13:30', title: 'นั่งรถไฟ Keisei Skyliner ไปสนามบินนาริตะ (NRT)', category: 'train', travelMode: 'transit', query: 'Narita International Airport', lat: 35.7720, lng: 140.3929, mapcode: '', duration: 'รถไฟ ~41 นาที', note: 'เร็วที่สุดจากอุเอโนะถึงนาริตะ เช็กอินโหลดกระเป๋าและช้อป Duty Free', checked: false, rating: 0 },
-              { id: 'd11-3', time: '17:30', title: 'บินกลับกรุงเทพฯ (NRT → BKK) โดยสวัสดิภาพ!', category: 'airport', travelMode: 'transit', query: 'Suvarnabhumi Airport', lat: 35.7720, lng: 140.3929, mapcode: '', duration: 'เที่ยวบิน ~6 ชม. 30 น.', note: 'เปิดแท็บ "ทีม&แชร์แผน" ดูสรุปสถานที่และโรงแรมขวัญใจทั้ง 4 คน', checked: false, rating: 0 }
-            ]
-          }
-        ],
-        hotels: [
-          { id: 'h1', night: 'Day 1–3 (3 คืน)', city: 'โตเกียว', name: 'Hotel Gracery Shinjuku', checkin: '14:00', checkout: '11:00', parking: 'ยังไม่ได้รับรถเช่า (เดินจากสถานี 5 น.)', ref: 'BKG-2026-001', mapcode: '676 312*14', query: 'Hotel Gracery Shinjuku', rating: 0 },
-          { id: 'h2', night: 'Day 4 (1 คืน)', city: 'คาวากุจิโกะ', name: 'Kukuna Onsen Ryokan', checkin: '15:00', checkout: '10:00', parking: 'จอดฟรีหน้าโรงแรม (Free Parking)', ref: 'AGD-884120', mapcode: '161 304 574*11', query: 'Kukuna Kawaguchiko', rating: 0 },
-          { id: 'h3', night: 'Day 5 (1 คืน)', city: 'ทาคายามะ', name: 'Wat Hotel & Spa Hida Takayama', checkin: '15:00', checkout: '11:00', parking: 'ที่จอดรถโรงแรม ¥800/คืน', ref: 'AGD-884355', mapcode: '191 165 654*73', query: 'Wat Hotel & Spa Hida Takayama', rating: 0 },
-          { id: 'h4', night: 'Day 6 (1 คืน)', city: 'เกียวโต', name: 'Mitsui Garden Hotel Kyoto', checkin: '15:00', checkout: '11:00', parking: 'Coin Parking ใกล้โรงแรม', ref: 'TRP-991042', mapcode: '7 586 581*19', query: 'Mitsui Garden Hotel Kyoto Shinmachi Bettei', rating: 0 },
-          { id: 'h5', night: 'Day 7–8 (2 คืน)', city: 'โอซาก้า', name: 'Cross Hotel Osaka', checkin: '15:00', checkout: '11:00', parking: 'ที่จอดตึกโรงแรม ¥2,000/คืน', ref: 'BKG-553201', mapcode: '1 315 510*17', query: 'Cross Hotel Osaka', rating: 0 },
-          { id: 'h6', night: 'Day 9 (1 คืน)', city: 'นาโกย่า', name: 'Nagoya JR Gate Tower Hotel', checkin: '15:00', checkout: '11:00', parking: 'อาคารจอด JR Towers ¥2,200/คืน', ref: 'TRP-772911', mapcode: '4 287 540*22', query: 'Nagoya JR Gate Tower Hotel', rating: 0 },
-          { id: 'h7', night: 'Day 10 (1 คืน)', city: 'โตเกียว', name: 'Shinjuku Prince Hotel', checkin: '13:00', checkout: '11:00', parking: 'คืนรถเช่าแล้ว (ใกล้สถานีรถไฟ)', ref: 'BKG-2026-999', mapcode: '676 191*63', query: 'Shinjuku Prince Hotel', rating: 0 }
-        ],
-        checklist: [
-          { id: 'c1', text: 'พาสปอร์ตครบ 4 เล่ม (ต้อง, ทราย, ซานต้าร์, ตังค์)', checked: false },
-          { id: 'c2', text: 'ใบขับขี่สากล (IDP) + ใบขับขี่ไทยตัวจริง', checked: false },
-          { id: 'c3', text: 'บัตร IC Card (Suica / ICOCA) & บัตรทางด่วน ETC', checked: false },
-          { id: 'c4', text: '❄️ อุปกรณ์ลุยหิมะ: เสื้อกันน้ำ, ถุงมือ, รองเท้ากันลื่น, ถุงร้อน Kairo', checked: false },
-          { id: 'c5', text: 'สายชาร์จมือถือ / Powerbank / หัวแปลงปลั๊ก / Pocket Wi-Fi', checked: false },
-          { id: 'c6', text: 'กุญแจรถเช่า & คืนคีย์การ์ดโรงแรมก่อนออกเดินทาง', checked: false }
-        ]
-      };
+      return JSON.parse(JSON.stringify(DEFAULT_PLAN));
     }
 
     // =========================================================================
@@ -1185,13 +1168,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.days) && parsed.days.length === 11) {
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length >= 11) {
             appState = parsed;
           }
         }
       } catch (e) {
         console.warn('Failed to load state:', e);
       }
+      ensureDepartureDay(appState);
     }
 
     function saveState() {
@@ -1200,6 +1184,7 @@
       } catch (e) {
         console.warn('Failed to save state:', e);
       }
+      try { afterLocalSave(); } catch (e) {}
     }
 
     function uid(prefix = 'id') {
@@ -1422,6 +1407,7 @@
         return `<span class="text-[10px] font-medium bg-white/15 text-white px-2 py-0.5 rounded-full backdrop-blur-xs">${c.emoji} ${c.label}</span>`;
       }).join('');
 
+      applyDayTheme(dayData);
       loadWeatherForDay(dayData);
       renderMapForDay(dayData);
       renderTimeline(dayData);
@@ -1873,6 +1859,7 @@
       document.getElementById('day-edit-cityname').value = dayData.cityName || '';
       document.getElementById('day-edit-lat').value = dayData.coords[0];
       document.getElementById('day-edit-lng').value = dayData.coords[1];
+      document.getElementById('day-edit-theme').value = dayData.theme || '';
 
       // Render preset city buttons
       document.getElementById('city-preset-chips').innerHTML = CITY_PRESETS.map((c, idx) => `
@@ -1907,6 +1894,7 @@
       if (!isNaN(lat) && !isNaN(lng)) {
         dayData.coords = [lat, lng];
       }
+      dayData.theme = document.getElementById('day-edit-theme').value || '';
 
       saveState();
       closeModal('day-modal');
@@ -2252,10 +2240,10 @@
       }
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.days) || parsed.days.length !== 11 || !Array.isArray(parsed.hotels)) {
+        if (!parsed || !Array.isArray(parsed.days) || parsed.days.length < 11 || !Array.isArray(parsed.hotels)) {
           throw new Error('Invalid structure');
         }
-        appState = parsed;
+        appState = ensureDepartureDay(parsed);
         saveState();
         input.value = '';
         updateHeaderProgress();
@@ -2275,7 +2263,7 @@
         'รีเซ็ตแผนกลับเป็นค่าเริ่มต้น?',
         'ข้อมูลที่แก้ไขไว้ทั้งหมด (กิจกรรม, โรงแรม, เช็กลิสต์) จะถูกล้างและกลับเป็นแผนตัวอย่าง 11 วันเริ่มต้น',
         () => {
-          appState = getDefaultData();
+          appState = ensureDepartureDay(getDefaultData());
           saveState();
           updateHeaderProgress();
           renderDaySelector();
@@ -2328,48 +2316,8 @@
         stat(days.length, 'วัน') + stat(stops.length, 'จุดแวะ') + stat(cities.length, 'เมือง') +
         stat(appState.hotels.length, 'ที่พัก') + stat(driveDays, 'วันขับรถ') + stat(trainDays, 'วันรถไฟ/บัส');
 
-      // ---- City-to-city route SVG (drawn at real pixel size)
-      const box = document.getElementById('route-svg-box');
-      const W = box.clientWidth || 360, H = box.clientHeight || 300, pad = 34;
-      const pts = days.map(d => d.coords && d.coords.length === 2 ? d.coords : null);
-      const valid = pts.filter(Boolean);
-      if (!valid.length) { box.innerHTML = '<p class="text-xs text-slate-400 p-4">ยังไม่มีพิกัดเมือง</p>'; }
-      else {
-        const lat0 = Math.min(...valid.map(p => p[0])), lat1 = Math.max(...valid.map(p => p[0]));
-        const k = Math.cos(((lat0 + lat1) / 2) * Math.PI / 180);
-        const xs = valid.map(p => p[1] * k), lon0 = Math.min(...xs), lon1 = Math.max(...xs);
-        const sc = Math.min((W - pad * 2) / Math.max(lon1 - lon0, .01), (H - pad * 2) / Math.max(lat1 - lat0, .01));
-        const ox = pad + ((W - pad * 2) - (lon1 - lon0) * sc) / 2, oy = pad + ((H - pad * 2) - (lat1 - lat0) * sc) / 2;
-        const P = p => [ox + (p[1] * k - lon0) * sc, oy + (lat1 - p[0]) * sc];
-        let lines = '';
-        for (let i = 1; i < days.length; i++) {
-          if (!pts[i] || !pts[i - 1]) continue;
-          const [x1, y1] = P(pts[i - 1]), [x2, y2] = P(pts[i]);
-          if (Math.hypot(x2 - x1, y2 - y1) < 2) continue;
-          const st = MODE_STYLE[dayMode(days[i])];
-          const mx = (x1 + x2) / 2 + (y2 - y1) * .12, my = (y1 + y2) / 2 - (x2 - x1) * .12;
-          lines += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${st.color}" stroke-width="3" stroke-linecap="round" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} opacity=".85"/>`;
-        }
-        const groups = [];
-        days.forEach((d, i) => {
-          if (!pts[i]) return;
-          const name = (d.shortCity || '').trim();
-          let g = groups.find(x => (name && x.name === name) || Math.hypot(x.p[0] - pts[i][0], x.p[1] - pts[i][1]) < 0.03);
-          if (!g) { g = { p: pts[i], days: [], name, n: groups.length + 1 }; groups.push(g); }
-          g.days.push(d.day);
-        });
-        let nodes = '';
-        groups.forEach(g => {
-          const [x, y] = P(g.p), sel = g.days.includes(appState.selectedDay);
-          nodes += `<circle cx="${x}" cy="${y}" r="11" fill="${sel ? '#E11D48' : '#162447'}" stroke="#fff" stroke-width="3"/>
-            <text x="${x}" y="${y + 4}" text-anchor="middle" style="font:700 11px Kanit,sans-serif;fill:#fff">${g.n}</text>`;
-        });
-        document.getElementById('route-legend').innerHTML = groups.map(g => `<div class="flex items-center gap-1.5 bg-slate-50 rounded-lg px-2 py-1 border border-slate-100 min-w-0">
-            <span class="w-5 h-5 shrink-0 rounded-full ${g.days.includes(appState.selectedDay) ? 'bg-sakuraRed' : 'bg-navyJp'} text-white text-[10px] font-bold flex items-center justify-center">${g.n}</span>
-            <span class="text-[11px] font-semibold text-navyJp truncate">${escapeHtml(g.name || '-')}</span>
-            <span class="text-[10px] text-sakuraRed ml-auto shrink-0">D${g.days.join(',')}</span></div>`).join('');
-        box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="แผนภาพเส้นทางเมืองต่อเมือง">${lines}${nodes}</svg>`;
-      }
+      document.getElementById('route-title').textContent = `สรุปเส้นทาง ${days.length} วัน`;
+      renderRouteMap(days);
 
       // ---- Category breakdown
       const cnt = {};
@@ -2404,7 +2352,7 @@
         }).join('');
       lucide.createIcons();
     }
-    window.addEventListener('resize', () => { if (!document.getElementById('tab-route').classList.contains('hidden')) renderRouteInfographic(); });
+    window.addEventListener('resize', () => { if (routeMap) routeMap.invalidateSize(); });
 
     // =========================================================================
     // 12c. TAB: SHOP TRANSLATOR & CURRENCY (แปล & เงิน)
@@ -2589,6 +2537,294 @@
     })();
 
     // =========================================================================
+    // 12e. DEPARTURE DAY (5 Mar: home → Suvarnabhumi)
+    // =========================================================================
+    function ensureDepartureDay(state) {
+      if (!state || !Array.isArray(state.days)) return state;
+      if (state.days.some(d => d.day === 0)) return state;
+      state.days.unshift({
+        day: 0, dateLabel: '5 มี.ค. 2027', shortCity: 'กรุงเทพฯ', cityName: 'บ้าน → สนามบินสุวรรณภูมิ (BKK)',
+        title: 'ออกจากบ้าน → สนามบินสุวรรณภูมิ → บินคืนนี้ไปฮอกไกโด ✈️',
+        theme: 'travel',
+        coords: [13.6900, 100.7501],
+        fallbackWeather: { temp: 31, min: 26, max: 34, rain: 20, wind: 10, code: 1 },
+        stops: [
+          { id: 'd0-1', time: '19:30', title: 'เช็กของรอบสุดท้ายก่อนออกจากบ้าน', category: 'home', travelMode: 'driving', query: '', lat: null, lng: null, mapcode: '', duration: '', note: 'พาสปอร์ตครบทุกเล่ม · IDP + ใบขับขี่ไทย · เงินเยน · eSIM/Pocket Wi-Fi · ยาประจำตัว · เสื้อกันหนาวใส่กระเป๋าถือ (ลงที่ชิโตเสะอากาศติดลบ) · เวลาเป็นตัวอย่าง ปรับได้', checked: false, rating: 0 },
+          { id: 'd0-2', time: '20:10', title: 'เรียก Bolt ออกจากบ้านไปสนามบินสุวรรณภูมิ', category: 'car', travelMode: 'driving', query: 'Suvarnabhumi Airport Departures', lat: null, lng: null, mapcode: '', duration: 'ประมาณ 50 นาที', note: 'กระเป๋า 5 ใบ เลือกรถคันใหญ่ (XL/Van) · เผื่อรถติดช่วงค่ำ', checked: false, rating: 0 },
+          { id: 'd0-3', time: '21:00', title: 'ถึงสุวรรณภูมิ เช็กอิน & โหลดกระเป๋า (ชั้น 4 ขาออก)', category: 'airport', travelMode: 'driving', query: 'Suvarnabhumi Airport', lat: 13.6900, lng: 100.7501, mapcode: '', duration: '', note: 'ถึงก่อนเครื่องออก 23:55 ประมาณ 3 ชม. · ดูเคาน์เตอร์สายการบินบนจอ · Powerbank ต้องอยู่ในกระเป๋าถือ ห้ามโหลด', checked: false, rating: 0 },
+          { id: 'd0-4', time: '22:00', title: 'ผ่าน ตม. · ทานมื้อเย็น · เดิน Duty Free', category: 'food', travelMode: 'walking', query: 'Suvarnabhumi Airport', lat: 13.6905, lng: 100.7510, mapcode: '', duration: '', note: 'ของเหลวในกระเป๋าถือไม่เกิน 100 มล./ชิ้น · เติมน้ำหลังผ่านจุดตรวจ', checked: false, rating: 0 },
+          { id: 'd0-5', time: '23:05', title: 'ไปประตูขึ้นเครื่อง (Gate) ตามบอร์ดดิ้งพาส', category: 'airport', travelMode: 'walking', query: 'Suvarnabhumi Airport', lat: 13.6895, lng: 100.7495, mapcode: '', duration: '', note: 'ประตูปิดก่อนเครื่องออกประมาณ 20 นาที · ที่นั่ง 46J, 46K, 47J, 47K', checked: false, rating: 0 },
+          { id: 'd0-6', time: '23:55', title: 'TG670 สุวรรณภูมิ → New Chitose (ถึง 08:20 ของ 6 มี.ค.)', category: 'airport', travelMode: 'transit', query: 'Suvarnabhumi Airport', lat: 13.6890, lng: 100.7490, mapcode: '', duration: '6 ชม. 25 นาที · Airbus A330-300', note: 'เช็กอินออนไลน์เปิดราว 4 มี.ค. 23:55 · นอนบนเครื่องให้พอ พรุ่งนี้ต้องขับรถไปบิเอะ', checked: false, rating: 0 }
+        ]
+      });
+      return state;
+    }
+
+    // =========================================================================
+    // 12f. DAY THEMES + NIGHT MODE
+    // =========================================================================
+    const DAY_THEMES = {
+      snow:       { label: '❄️ วันหิมะ',            emoji: '❄️' },
+      sight:      { label: '⛩️ วันท่องเที่ยว',       emoji: '⛩️' },
+      rest:       { label: '♨️ วันพักผ่อน',          emoji: '♨️' },
+      strawberry: { label: '🍓 วันเก็บสตรอว์เบอร์รี', emoji: '🍓' },
+      travel:     { label: '✈️ วันเดินทาง',          emoji: '✈️' }
+    };
+    function dayThemeKey(d) {
+      if (d && d.theme && DAY_THEMES[d.theme]) return d.theme;
+      const cats = (d && d.stops || []).map(s => s.category);
+      if (cats.includes('strawberry')) return 'strawberry';
+      if (cats.includes('snow')) return 'snow';
+      if (cats.includes('airport')) return 'travel';
+      const other = cats.filter(c => c !== 'hotel');
+      if (!other.length) return 'rest';
+      const move = other.filter(c => ['car', 'train', 'bus', 'home'].includes(c)).length;
+      if (move / other.length > 0.5) return 'travel';
+      return 'sight';
+    }
+    function applyDayTheme(d) {
+      const key = dayThemeKey(d);
+      document.documentElement.dataset.daytheme = key;
+      const chip = document.getElementById('day-theme-chip');
+      if (chip) chip.textContent = DAY_THEMES[key].label + (d && d.theme ? '' : ' · อัตโนมัติ');
+      const em = document.getElementById('hero-emoji');
+      if (em) em.textContent = DAY_THEMES[key].emoji;
+    }
+
+    const UI_KEY = 'jt_ui_v1';
+    let uiPrefs = (() => { try { return JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (e) { return {}; } })();
+    const NIGHT_LABEL = { auto: 'อัตโนมัติ (มืดหลัง 18:30 หรือตามมือถือ)', light: 'โหมดกลางวัน', dark: 'โหมดกลางคืน' };
+    function isNightNow() {
+      const h = new Date().getHours() + new Date().getMinutes() / 60;
+      return h >= 18.5 || h < 6 || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    function applyNightMode() {
+      const mode = uiPrefs.night || 'auto';
+      const dark = mode === 'dark' || (mode === 'auto' && isNightNow());
+      document.documentElement.classList.toggle('dark', dark);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0b1220' : '#162447');
+      const btn = document.getElementById('night-btn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${mode === 'auto' ? 'sun-moon' : dark ? 'moon' : 'sun'}" class="w-4 h-4"></i>`;
+        btn.title = NIGHT_LABEL[mode];
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+    function cycleNightMode() {
+      const order = ['auto', 'dark', 'light'];
+      uiPrefs.night = order[(order.indexOf(uiPrefs.night || 'auto') + 1) % order.length];
+      try { localStorage.setItem(UI_KEY, JSON.stringify(uiPrefs)); } catch (e) {}
+      applyNightMode();
+      showToast(NIGHT_LABEL[uiPrefs.night]);
+    }
+    setInterval(applyNightMode, 5 * 60 * 1000);
+    if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyNightMode); } catch (e) {} }
+
+    // =========================================================================
+    // 12g. ROUTE MAP (Leaflet, zoomable)
+    // =========================================================================
+    let routeMap = null, routeLayers = null, routeBounds = null;
+    function cityGroups(days) {
+      const groups = [];
+      days.forEach(d => {
+        const c = d.coords;
+        if (!c || c.length !== 2 || !isFinite(c[0]) || !isFinite(c[1])) return;
+        const name = (d.shortCity || '').trim();
+        let g = groups.find(x => (name && x.name === name) || Math.hypot(x.p[0] - c[0], x.p[1] - c[1]) < 0.03);
+        if (!g) { g = { p: c, days: [], name, n: groups.length + 1 }; groups.push(g); }
+        g.days.push(d.day);
+      });
+      return groups;
+    }
+    function renderRouteMap(days) {
+      const el = document.getElementById('route-map');
+      if (!el || typeof L === 'undefined') return;
+      if (!routeMap) {
+        routeMap = L.map(el, { zoomControl: true, scrollWheelZoom: true, tap: true });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(routeMap);
+        routeLayers = { lines: L.layerGroup().addTo(routeMap), cities: L.layerGroup().addTo(routeMap), stops: L.layerGroup() };
+        L.control.layers(null, { 'เส้นทางเมืองต่อเมือง': routeLayers.lines, 'หมุดเมือง': routeLayers.cities, 'จุดแวะทั้งหมด': routeLayers.stops }, { collapsed: true, position: 'topright' }).addTo(routeMap);
+      }
+      Object.values(routeLayers).forEach(l => l.clearLayers());
+
+      // lines day → day, coloured by how that day travels
+      for (let i = 1; i < days.length; i++) {
+        const a = days[i - 1].coords, b = days[i].coords;
+        if (!a || !b || (Math.abs(a[0] - b[0]) < 1e-4 && Math.abs(a[1] - b[1]) < 1e-4)) continue;
+        const flight = days[i - 1].day === 0 || a[0] < 24 || b[0] < 24 || days[i].stops.some(s => s.category === 'airport') || Math.hypot(a[0] - b[0], a[1] - b[1]) > 4;
+        const st = flight ? { color: '#f59e0b', dash: '2 8', label: '✈️ บิน' } : MODE_STYLE[dayMode(days[i])];
+        L.polyline([a, b], { color: st.color, weight: 4, opacity: .85, dashArray: st.dash || null })
+          .bindTooltip(`Day ${days[i - 1].day} → Day ${days[i].day} · ${st.label}`, { sticky: true })
+          .addTo(routeLayers.lines);
+      }
+
+      // numbered city pins
+      const groups = cityGroups(days), inJapan = [];
+      groups.forEach(g => {
+        const sel = g.days.includes(appState.selectedDay);
+        const icon = L.divIcon({ className: '', html: `<div class="custom-pin" style="background:${sel ? '#E11D48' : '#162447'}">${g.n}</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
+        const btns = g.days.map(n => `<button onclick="selectDay(${n});switchTab('itinerary')" style="margin:2px;padding:4px 8px;border-radius:8px;background:#0EA5E9;color:#fff;font-size:11px;font-weight:600;border:0">เปิด Day ${n}</button>`).join('');
+        L.marker(g.p, { icon }).bindPopup(`<div style="min-width:160px"><div style="font-weight:700;font-size:13px">${g.n}. ${escapeHtml(g.name || '-')}</div><div style="font-size:11px;opacity:.75;margin:2px 0 6px">Day ${g.days.join(', ')}</div>${btns}</div>`).addTo(routeLayers.cities);
+        if (g.p[0] >= 24) inJapan.push(g.p);
+      });
+
+      // every stop (optional layer)
+      days.forEach(d => d.stops.forEach((s, i) => {
+        if (s.lat == null || s.lng == null || !isFinite(s.lat) || !isFinite(s.lng)) return;
+        const cat = CATEGORIES[s.category] || CATEGORIES.sightseeing;
+        L.circleMarker([s.lat, s.lng], { radius: 6, color: '#fff', weight: 2, fillColor: s.checked ? '#15803D' : cat.pinColor, fillOpacity: 1 })
+          .bindPopup(`<div style="min-width:170px"><div style="font-size:11px;opacity:.75">Day ${d.day} · ${escapeHtml(s.time)} · ${cat.emoji} ${cat.label}</div><div style="font-weight:700;font-size:13px;margin:2px 0 6px">${escapeHtml(s.title)}</div><a href="${buildGoogleMapsUrl(s)}" target="_blank" rel="noopener" style="display:inline-block;background:#0EA5E9;color:#fff;font-size:11px;font-weight:600;padding:5px 9px;border-radius:8px;text-decoration:none">นำทาง ↗</a></div>`)
+          .addTo(routeLayers.stops);
+      }));
+
+      const pts = inJapan.length ? inJapan : groups.map(g => g.p);
+      routeBounds = pts.length ? L.latLngBounds(pts) : null;
+      document.getElementById('route-legend').innerHTML = groups.map(g => `<button onclick="focusCity(${g.p[0]},${g.p[1]})" class="flex items-center gap-1.5 bg-slate-50 rounded-lg px-2 py-1 border border-slate-100 min-w-0 text-left active:scale-95">
+          <span class="w-5 h-5 shrink-0 rounded-full ${g.days.includes(appState.selectedDay) ? 'bg-sakuraRed' : 'bg-navyJp'} text-white text-[10px] font-bold flex items-center justify-center">${g.n}</span>
+          <span class="text-[11px] font-semibold text-navyJp truncate">${escapeHtml(g.name || '-')}</span>
+          <span class="text-[10px] text-sakuraRed ml-auto shrink-0">D${g.days.join(',')}</span></button>`).join('');
+      setTimeout(() => { routeMap.invalidateSize(); fitRouteMap(); }, 120);
+    }
+    function fitRouteMap() {
+      if (!routeMap) return;
+      if (routeBounds) routeMap.fitBounds(routeBounds, { paddingTopLeft: [40, 50], paddingBottomRight: [40, 80], maxZoom: 9 });
+      else routeMap.setView([36.2, 138.2], 5);
+    }
+    function focusCity(lat, lng) { if (routeMap) { routeMap.setView([lat, lng], 11, { animate: true }); document.getElementById('route-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+    function toggleRouteFull() {
+      const el = document.getElementById('route-map');
+      el.classList.toggle('route-map-full');
+      setTimeout(() => { routeMap && routeMap.invalidateSize(); fitRouteMap(); }, 150);
+    }
+
+    // =========================================================================
+    // 12h. CLOUD SYNC (Netlify Blobs via /api/plan)
+    // =========================================================================
+    const SYNC_KEY = 'jt_sync_v1';
+    let syncInfo = (() => { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } })();
+    let syncState = 'idle', syncPushTimer = null, syncBusy = false;
+    const saveSyncInfo = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncInfo)); } catch (e) {} };
+    function sharedPlan() { const { selectedDay, activeTab, ...rest } = appState; return rest; }
+    function hashOf(obj) { const s = JSON.stringify(obj); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h.toString(36) + ':' + s.length; }
+    function planHash() { return hashOf(sharedPlan()); }
+    function isUntouchedDefault() { const d = ensureDepartureDay(getDefaultData()); const { selectedDay, activeTab, ...rest } = d; return hashOf(rest) === planHash(); }
+    function familyCode() { return (shopSettings().code || '').trim(); }
+    function isDirty() { return planHash() !== syncInfo.hash; }
+    const fmtTime = iso => { try { return new Date(iso).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+
+    function setSync(state, msg) {
+      syncState = state;
+      const map = {
+        ok: ['bg-emerald-50 text-emerald-700', 'cloud-check', `ซิงก์แล้ว · ${fmtTime(syncInfo.at)}${syncInfo.by ? ' · ' + syncInfo.by : ''}`],
+        pending: ['bg-amber-50 text-amber-900', 'cloud-upload', 'มีการแก้ไข · กำลังรอส่งขึ้นคลาวด์'],
+        busy: ['bg-sky-50 text-sky-700', 'refresh-cw', 'กำลังซิงก์…'],
+        offline: ['bg-slate-100 text-slate-600', 'cloud-off', 'ออฟไลน์ · จะซิงก์เมื่อมีเน็ต'],
+        nocode: ['bg-slate-100 text-slate-600', 'cloud', 'ซิงก์แผน: ใส่รหัสผ่านครอบครัวก่อน'],
+        badcode: ['bg-rose-50 text-rose-700', 'cloud-alert', 'รหัสผ่านครอบครัวไม่ถูกต้อง'],
+        unavailable: ['bg-slate-100 text-slate-600', 'cloud-off', 'ซิงก์ได้เฉพาะเมื่อเปิดจากเว็บ Netlify'],
+        conflict: ['bg-rose-50 text-rose-700', 'git-merge', 'แผนชนกัน · แตะเพื่อเลือก'],
+        error: ['bg-rose-50 text-rose-700', 'cloud-alert', 'ซิงก์ไม่สำเร็จ']
+      }[state] || ['bg-slate-100 text-slate-600', 'cloud', '—'];
+      const pill = document.getElementById('sync-pill');
+      if (pill) {
+        pill.className = `mt-1 inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-full max-w-full truncate ${map[0]}`;
+        pill.innerHTML = `<i data-lucide="${map[1]}" class="w-3 h-3 shrink-0"></i><span class="truncate">${escapeHtml(msg || map[2])}</span>`;
+      }
+      const det = document.getElementById('sync-detail');
+      if (det) det.textContent = (msg || map[2]) + (syncInfo.version ? ` · เวอร์ชัน ${syncInfo.version}` : '');
+      if (window.lucide) lucide.createIcons();
+    }
+    async function syncFetch(method, body) {
+      return fetch('/api/plan', { method, headers: { 'Content-Type': 'application/json', 'X-Access-Code': familyCode() }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    }
+    function afterLocalSave() {
+      if (typeof syncInfo === 'undefined') return;
+      if (!familyCode() || syncState === 'unavailable') return;
+      if (!isDirty()) return;
+      setSync('pending');
+      clearTimeout(syncPushTimer);
+      syncPushTimer = setTimeout(() => pushPlan(false), 2500);
+    }
+    function applyRemote(remote, silent) {
+      const keepDay = appState.selectedDay, keepTab = appState.activeTab;
+      appState = ensureDepartureDay({ ...remote.plan, selectedDay: keepDay, activeTab: keepTab });
+      if (!appState.days.some(d => d.day === appState.selectedDay)) appState.selectedDay = appState.days[0].day;
+      syncInfo = { version: remote.version, at: remote.updatedAt, by: remote.by, who: syncInfo.who, hash: planHash() };
+      saveSyncInfo();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      rerenderAll();
+      setSync('ok');
+      if (!silent) showToast(`อัปเดตแผนล่าสุดแล้ว${remote.by ? ' (แก้โดย ' + remote.by + ')' : ''}`);
+    }
+    function rerenderAll() {
+      updateHeaderProgress(); renderDaySelector(); renderDayContent(); renderHotels(); renderChecklist(); renderTeamAndSummary();
+      if (!document.getElementById('tab-route').classList.contains('hidden')) renderRouteInfographic();
+    }
+    async function pullPlan(manual) {
+      if (!familyCode()) { setSync('nocode'); if (manual) showToast('ใส่รหัสผ่านครอบครัวก่อน'); return; }
+      if (syncBusy) return;
+      syncBusy = true; if (manual) setSync('busy');
+      try {
+        const r = await syncFetch('GET');
+        if (r.status === 401) { setSync('badcode'); return; }
+        if (r.status === 404 || r.status === 405) { setSync('unavailable'); return; }
+        if (!r.ok) { setSync('error'); return; }
+        const remote = await r.json();
+        const rv = Number(remote.version || 0), lv = Number(syncInfo.version || 0);
+        if (!rv || !remote.plan) { await doPush(false); return; }            // nothing in the cloud yet → this device seeds it
+        if (rv === lv) { if (isDirty()) { await doPush(false); } else { syncInfo.at = remote.updatedAt; syncInfo.by = remote.by; saveSyncInfo(); setSync('ok'); if (manual) showToast('แผนเป็นเวอร์ชันล่าสุดแล้ว'); } return; }
+        if (rv > lv) {
+          if (!lv || !isDirty()) { if (!lv && isDirty() && !isUntouchedDefault()) return askConflict(remote, true); applyRemote(remote, false); }
+          else askConflict(remote, false);
+        }
+      } catch (e) { setSync('offline'); }
+      finally { syncBusy = false; }
+    }
+    async function doPush(force) {
+      const r = await syncFetch('PUT', { plan: sharedPlan(), baseVersion: syncInfo.version || 0, by: syncInfo.who || '', force: !!force });
+      if (r.status === 409) { const d = await r.json(); askConflict(d.current, false); return; }
+      if (r.status === 401) { setSync('badcode'); return; }
+      if (r.status === 404 || r.status === 405) { setSync('unavailable'); return; }
+      if (!r.ok) { setSync('error'); return; }
+      const d = await r.json();
+      syncInfo = { ...syncInfo, version: d.version, at: d.updatedAt, by: d.by, hash: planHash() };
+      saveSyncInfo(); setSync('ok');
+    }
+    async function pushPlan(force) {
+      if (!familyCode()) { setSync('nocode'); return; }
+      if (syncBusy) { clearTimeout(syncPushTimer); syncPushTimer = setTimeout(() => pushPlan(force), 1500); return; }
+      syncBusy = true; setSync('busy');
+      try { await doPush(force); } catch (e) { setSync('offline'); } finally { syncBusy = false; }
+    }
+    function askConflict(remote, firstTime) {
+      setSync('conflict');
+      document.getElementById('sync-pill').onclick = () => askConflict(remote, firstTime);
+      document.getElementById('sync-modal-desc').textContent = firstTime
+        ? `ในคลาวด์มีแผนของครอบครัวอยู่แล้ว (แก้ล่าสุด ${fmtTime(remote.updatedAt)}${remote.by ? ' โดย ' + remote.by : ''}) แต่เครื่องนี้ก็มีแผนของตัวเอง จะใช้แผนไหน?`
+        : `${remote.by || 'อีกเครื่อง'} แก้แผนเมื่อ ${fmtTime(remote.updatedAt)} ระหว่างที่เครื่องนี้ก็แก้อยู่ จะเก็บแผนไหน?`;
+      document.getElementById('sync-use-remote').onclick = () => { closeModal('sync-modal'); resetPillClick(); applyRemote(remote, false); };
+      document.getElementById('sync-use-mine').onclick = () => { closeModal('sync-modal'); resetPillClick(); syncInfo.version = remote.version; saveSyncInfo(); pushPlan(false); };
+      openModal('sync-modal');
+    }
+    function resetPillClick() { document.getElementById('sync-pill').onclick = () => switchTab('team'); }
+    function syncNow() { if (isDirty() && syncInfo.version) pushPlan(false); else pullPlan(true); }
+    function saveSyncSettings() {
+      const st = shopSettings();
+      st.code = document.getElementById('sync-code').value.trim();
+      lsSet(SHOP_KEY, st);
+      syncInfo.who = document.getElementById('sync-who').value; saveSyncInfo();
+    }
+    function renderSyncUI() {
+      const w = document.getElementById('sync-who'), c = document.getElementById('sync-code');
+      if (w) w.value = syncInfo.who || '';
+      if (c) c.value = familyCode();
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { applyNightMode(); pullPlan(false); } });
+    window.addEventListener('online', () => { isDirty() && syncInfo.version ? pushPlan(false) : pullPlan(false); });
+    setInterval(() => { if (document.visibilityState === 'visible') pullPlan(false); }, 90 * 1000);
+
+    // =========================================================================
     // 13. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
@@ -2596,7 +2832,10 @@
       updateHeaderProgress();
       renderDaySelector();
       renderDayContent();
+      applyNightMode();
       switchTab(appState.activeTab || 'itinerary');
+      renderSyncUI();
+      if (familyCode()) { syncInfo.hash ? setSync(isDirty() ? 'pending' : 'ok') : setSync('busy'); pullPlan(false); } else setSync('nocode');
       lucide.createIcons();
     });
   </script>

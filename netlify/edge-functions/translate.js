@@ -38,7 +38,7 @@ export default async (request) => {
   if (origin && origin !== new URL(request.url).origin) return json({ error: "เว็บนี้ไม่ได้รับอนุญาต" }, 403);
 
   const env = (k) => (globalThis.Netlify ? Netlify.env.get(k) : undefined);
-  const key = env("GEMINI_API_KEY");
+  const key = (env("GEMINI_API_KEY") || "").trim();
   const code = env("ACCESS_CODE");
   if (!key) return json({ error: "ยังไม่ได้ใส่ GEMINI_API_KEY ใน Netlify" }, 500);
   if (code && request.headers.get("X-Access-Code") !== code) return json({ error: "รหัสผ่านครอบครัวไม่ถูกต้อง" }, 401);
@@ -65,14 +65,16 @@ export default async (request) => {
   } catch {
     return json({ error: "ติดต่อ Gemini ไม่ได้" }, 502);
   }
-  if (res.status === 429) return json({ error: "ใช้งานเกินโควตาฟรีชั่วคราว รอ 1 นาทีแล้วลองใหม่" }, 429);
-  if (res.status === 400 || res.status === 403) {
-    const t = await res.text();
-    return json({ error: "คีย์ Gemini ใช้ไม่ได้ ตรวจ GEMINI_API_KEY อีกครั้ง", detail: t.slice(0, 200) }, 502);
+  if (!res.ok) {
+    let msg = "";
+    try { const e = await res.json(); msg = (e.error && (e.error.message || e.error.status)) || ""; } catch {}
+    msg = String(msg).replace(/AIza[0-9A-Za-z_\-]{10,}|AQ\.[0-9A-Za-z_\-.]{10,}/g, "[key]").slice(0, 220);
+    if (res.status === 429) return json({ error: "ใช้งานเกินโควตาฟรีชั่วคราว รอ 1 นาทีแล้วลองใหม่", detail: msg }, 429);
+    if (res.status === 404) return json({ error: `ไม่พบรุ่น ${model} ให้ตั้ง GEMINI_MODEL เป็น gemini-2.5-flash`, detail: msg }, 502);
+    if (/API key|API_KEY|PERMISSION_DENIED|unregistered callers/i.test(msg) || res.status === 403)
+      return json({ error: "คีย์ Gemini ใช้ไม่ได้ ตรวจ GEMINI_API_KEY อีกครั้ง", detail: msg }, 502);
+    return json({ error: `Gemini ตอบกลับผิดพลาด (${res.status})`, detail: msg }, 502);
   }
-  if (res.status === 404) return json({ error: `ไม่พบรุ่น ${model} ให้ตั้ง GEMINI_MODEL เป็นรุ่นใหม่` }, 502);
-  if (!res.ok) return json({ error: `Gemini ตอบกลับผิดพลาด (${res.status})` }, 502);
-
   const data = await res.json();
   const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
   try {

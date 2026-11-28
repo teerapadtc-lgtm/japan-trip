@@ -2,6 +2,10 @@
   publish = "."
   edge_functions = "netlify/edge-functions"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/manifest.webmanifest"
   [headers.values]
