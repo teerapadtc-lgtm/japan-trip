@@ -6,7 +6,7 @@
 // Needs the ACCESS_CODE environment variable (the same family password as the translator).
 import { getStore } from "@netlify/blobs";
 
-const MAX_BYTES = 900_000;
+const MAX_BYTES = 3_000_000;
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
     status,

@@ -1,4 +1,5 @@
-// Japan Trip – product photo translator (Netlify Edge Function)
+// Japan Trip – product photo translator + receipt reader (Netlify Edge Function)
+// body.mode = "receipt" → reads a receipt for the wallet tab; otherwise translates a product label
 // URL: /api/translate  (same site as the web app, so no CORS setup needed)
 // The Gemini key stays on Netlify and never reaches the browser.
 //
@@ -23,6 +24,26 @@ Answer ONLY with JSON in exactly this shape, with all *_th fields written in nat
   "confidence": "high" | "medium" | "low"
 }
 Never invent information that is not visible; if something is unreadable, say so in Thai and lower the confidence.`;
+
+const RECEIPT_PROMPT = `You read shop / restaurant / ticket receipts (レシート, 領収書) for a Thai family travelling in Japan.
+Answer ONLY with JSON in exactly this shape:
+{
+  "store_ja": "store name as printed",
+  "store_th": "short Thai-friendly name, e.g. เซเว่น (7-Eleven) สาขาซัปโปโร, ร้านราเมน Ichiran",
+  "date": "YYYY-MM-DD" or null,
+  "time": "HH:MM" (24h) or null,
+  "currency": "JPY" (or "THB" if it is a Thai receipt),
+  "total": number or null  (the final amount actually paid incl. tax: 合計 / お買上計 / ご請求額 — NOT お預り tendered cash, NOT お釣り change),
+  "tax": number or null,
+  "tax_free": true if 免税 / Tax-free is printed, else false,
+  "payment": "cash" | "card" | "ic" | "app" | "unknown"  (現金=cash, クレジット/VISA/Master=card, 交通系/Suica/PASMO/ICOCA=ic, PayPay/楽天ペイ=app),
+  "category": one of "food","snack","transport","car","hotel","ticket","shopping","gift","health","other"
+     (restaurant meal=food, konbini drinks/sweets/cafe=snack, train/bus/taxi=transport, fuel/parking/toll=car, souvenirs=gift, drugstore medicine=health),
+  "items": [ { "name_ja": "...", "name_th": "short Thai translation", "qty": number, "price": number } ]  (max 20 lines, price = line total in yen),
+  "notes_th": "one short Thai sentence: discounts, points, anything unclear; empty string if nothing",
+  "confidence": "high" | "medium" | "low"
+}
+Digits only for numbers (no commas or ¥). If the photo is not a receipt, set total to null and explain in notes_th. Never invent values that are not visible.`;
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
@@ -58,7 +79,7 @@ export default async (request) => {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: PROMPT }, { inline_data: { mime_type: mime, data: image } }] }],
+        contents: [{ role: "user", parts: [{ text: body.mode === "receipt" ? RECEIPT_PROMPT : PROMPT }, { inline_data: { mime_type: mime, data: image } }] }],
         generationConfig: { temperature: 0.2, response_mime_type: "application/json" },
       }),
     });
